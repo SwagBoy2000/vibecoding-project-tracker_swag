@@ -5,6 +5,7 @@ import { TYPE_STYLES, TypeChip } from './taskTypes.jsx';
 import { Avatar, memberStyle } from './team.jsx';
 import { DUE_STYLES, DueBadge, DueLegend, dueState } from './dueDate.jsx';
 import CopyContextButton from './CopyContextButton.jsx';
+import AnchorBoard, { DEFAULT_ANCHORS } from './AnchorBoard.jsx';
 
 /**
  * Vibecoding Project Tracker — starter scaffold.
@@ -326,8 +327,13 @@ export default function App() {
     closeModal();
   }
 
-  // TODO M11 project-deliverables:
-  //   const [anchors, setAnchors] = useLocalStorage('swagtrack.anchors', [...]);
+  // M11 project-deliverables: four pinned deliverable links, saved as you type.
+  const [anchors, setAnchors] = useLocalStorage('swagtrack.anchors', DEFAULT_ANCHORS);
+
+  function updateAnchor(id, value) {
+    const url = value.trim() || null;
+    setAnchors((all) => all.map((a) => (a.id === id ? { ...a, url } : a)));
+  }
 
   return (
     <div className="min-h-screen px-8 py-6">
@@ -347,7 +353,7 @@ export default function App() {
         </button>
       </header>
 
-      {/* TODO M11 project-deliverables: render the Anchor Board (Presentation / Demo / Report / Documentation) above the board. */}
+      <AnchorBoard anchors={anchors} onChange={updateAnchor} />
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <DrivingStrip tasks={tasks} />
