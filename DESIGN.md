@@ -23,7 +23,7 @@ References that capture the vibe:
 Anti-references — what we are explicitly **not** trying to look like:
 
 - A default-Tailwind-blue, white-background Kanban (Trello / Jira look).
-- Graffiti-wallpaper overload: spray-paint textures, brick backgrounds, cartoon bling, gradients everywhere. Swag is an accent, not a wallpaper.
+- Graffiti-wallpaper overload: loud spray-paint textures, brick backgrounds, cartoon bling, gradients everywhere. The only wall is a barely visible inverted graffiti layer; swag is an accent, not a wallpaper.
 - Blackletter in body text or ALL CAPS blackletter: it becomes unreadable.
 
 ## 2. Color palette
@@ -123,7 +123,7 @@ To keep design tight, the following are explicitly not part of `design-done`:
 - Multiple themes. One brand, applied consistently.
 - Animations beyond a 200 ms fade on toast notifications (no gold shimmer, no bouncing chains).
 - A custom icon set. Use [Lucide icons](https://lucide.dev) via Tailwind classes if you need any.
-- Background textures, photos or illustrations: the hip-hop imagery comes only from type, color and Lucide icons.
+- Photos or illustrations beyond the one graffiti wall: the background is a single inverted graffiti image at ~6% opacity (`public/graffiti-bg.jpg`, `body::before` in `src/index.css`). It must stay a faint ghost behind the board, never compete with the cards.
 
 ---
 

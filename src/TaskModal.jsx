@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Trash2, X } from 'lucide-react';
 import { TYPE_STYLES, TypeChip } from './taskTypes.jsx';
+import { AI_TOOLS, CONTEXT_TEMPLATE, timeAgo } from './context.js';
 
 /**
  * Add / edit modal for a single task (M5 crud-modal).
@@ -27,6 +28,10 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
     status: task?.status ?? 'todo',
     assignee: task?.assignee ?? team[0],
     dueDate: task?.dueDate ?? '',
+    // M9 task-context: new tasks start from the template; existing ones keep theirs.
+    context: task ? task.context ?? '' : CONTEXT_TEMPLATE,
+    contextTool: task?.contextTool ?? '',
+    contextUpdatedAt: task?.contextUpdatedAt ?? null,
   }));
   const [confirmDelete, setConfirmDelete] = useState(false);
   const titleRef = useRef(null);
@@ -40,6 +45,10 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
   }, [onClose]);
 
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
+
+  // Any edit to the Context text stamps contextUpdatedAt automatically.
+  const setContext = (value) =>
+    setForm((f) => ({ ...f, context: value, contextUpdatedAt: new Date().toISOString() }));
   const canSave = form.title.trim().length > 0;
 
   function handleSubmit(e) {
@@ -51,6 +60,7 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
       title: form.title.trim(),
       description: form.description.trim(),
       dueDate: form.dueDate || null,
+      contextTool: form.contextTool || null,
     });
   }
 
@@ -64,7 +74,7 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
         role="dialog"
         aria-modal="true"
         aria-labelledby="task-modal-title"
-        className="w-full max-w-md rounded-lg border border-surface-border border-t-2 border-t-brand-primary bg-surface-card p-6 shadow-2xl"
+        className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-lg border border-surface-border border-t-2 border-t-brand-primary bg-surface-card p-6 shadow-2xl"
       >
         <header className="mb-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -153,6 +163,52 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
           {isEdit && (
             <p className="font-mono text-[11px] text-text-muted">Created {task.createdDate}</p>
           )}
+
+          {/* M9 task-context: curated briefing for the next AI teammate (or future you) */}
+          <section className="border-t border-surface-border pt-4">
+            <div className="mb-1 flex items-baseline justify-between gap-2">
+              <label htmlFor="task-context" className="font-gothic text-xl leading-none text-brand-primary">
+                Context
+              </label>
+              <span className="font-mono text-[11px] text-text-muted" aria-live="polite">
+                {form.contextUpdatedAt ? `last updated ${timeAgo(form.contextUpdatedAt)}` : 'not edited yet'}
+              </span>
+            </div>
+            <p className="mb-2 text-xs text-text-muted">
+              Markdown briefing: what the next AI (or future you) needs to pick this up.
+            </p>
+            <textarea
+              id="task-context"
+              className={`${FIELD} min-h-[180px] resize-y font-mono text-xs leading-relaxed`}
+              value={form.context}
+              onChange={(e) => setContext(e.target.value)}
+              placeholder={CONTEXT_TEMPLATE}
+            />
+            {!form.context.trim() && (
+              <button
+                type="button"
+                onClick={() => setContext(CONTEXT_TEMPLATE)}
+                className="mt-1 text-xs text-brand-accent hover:underline"
+              >
+                Insert template
+              </button>
+            )}
+
+            <div className="mt-3 w-1/2">
+              <label htmlFor="task-context-tool" className={LABEL}>AI tool (optional)</label>
+              <select
+                id="task-context-tool"
+                className={FIELD}
+                value={form.contextTool}
+                onChange={set('contextTool')}
+              >
+                <option value="">None</option>
+                {AI_TOOLS.map((tool) => (
+                  <option key={tool} value={tool}>{tool}</option>
+                ))}
+              </select>
+            </div>
+          </section>
         </div>
 
         <footer className="mt-6 flex items-center gap-2">

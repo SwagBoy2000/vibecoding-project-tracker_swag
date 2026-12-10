@@ -10,3 +10,21 @@ html, body, #root {
 body {
   @apply bg-surface-page font-sans text-text-primary antialiased;
 }
+
+/*
+ * Graffiti wall behind everything. The source image is black tags on white;
+ * invert() turns it into white tags on black, and the low opacity lets only a
+ * faint ghost of it show over the blacktop page color.
+ * Tweak --graffiti-opacity to make the wall louder or quieter.
+ */
+body::before {
+  --graffiti-opacity: 0.06;
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/graffiti-bg.jpg') center / 620px auto repeat;
+  filter: invert(1) grayscale(1);
+  opacity: var(--graffiti-opacity);
+}

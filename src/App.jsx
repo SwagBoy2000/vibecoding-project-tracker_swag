@@ -109,6 +109,24 @@ const SEED_TASKS = [
     assignee: 'Claude Code',
     dueDate: isoDate(1),
     createdDate: isoDate(-1),
+    context: `## Context
+
+**Background**
+SwagTrack needs a single modal for creating and editing tasks (M5 crud-modal).
+
+**Constraints**
+- React + Tailwind only, tokens from tailwind.config.js (DESIGN.md).
+- Status is a dropdown inside the modal: no drag-and-drop.
+- Persist to localStorage via the useLocalStorage hook.
+
+**Tried so far**
+Asked Claude Code for a TaskModal component; the first version used window.confirm for delete, which broke the dark look.
+
+**Pick up**
+Replace the browser confirm with an inline "Scrap this task for good? No takebacks." step.
+`,
+    contextTool: 'Claude',
+    contextUpdatedAt: new Date(Date.now() - 2 * 3600_000).toISOString(),
   },
   {
     id: 'seed-3',
