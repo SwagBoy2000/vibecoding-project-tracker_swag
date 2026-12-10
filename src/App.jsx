@@ -95,63 +95,165 @@ function isoDate(offsetDays = 0) {
 // due-date tint (M8) always has something to show.
 /** @type {Task[]} */
 const SEED_TASKS = [
+  // ---------- To Do ----------
   {
     id: 'seed-1',
-    title: 'Build the Kanban board',
-    description: 'Four columns from STAGES, cards show title and assignee.',
+    title: 'Drag cards between columns',
+    description: 'Let cards be dragged to a new column instead of using the status dropdown.',
     type: 'feature',
-    status: 'done',
+    status: 'todo',
     assignee: 'Claude Code',
-    dueDate: isoDate(-1),
-    createdDate: isoDate(-2),
+    dueDate: isoDate(4), // Chillin'
+    createdDate: isoDate(-1),
   },
   {
     id: 'seed-2',
-    title: 'Add / edit task modal',
-    description: '"+" opens an empty modal, clicking a card opens it pre-filled.',
+    title: 'Write the 5-minute pitch',
+    description: 'Problem, live demo, secret sauce, what I learned. My own words, no AI.',
+    type: 'feature',
+    status: 'todo',
+    assignee: 'Massimo',
+    dueDate: isoDate(0), // Clock's tickin'
+    createdDate: isoDate(-1),
+  },
+  {
+    id: 'seed-3',
+    title: 'Toast hides behind the Spotify player',
+    description: 'When the player is open, the "Copied" toast can end up underneath it.',
+    type: 'bug',
+    status: 'todo',
+    assignee: 'Claude Code',
+    dueDate: isoDate(-1), // You late, fam
+    createdDate: isoDate(-3),
+  },
+
+  // ---------- In Progress ----------
+  {
+    id: 'seed-4',
+    title: 'Spinning record while Spotify plays',
+    description: 'Record icon next to the cover: gold and spinning when playing, gray and still when paused.',
     type: 'feature',
     status: 'in-progress',
     assignee: 'Claude Code',
-    dueDate: isoDate(1),
+    dueDate: isoDate(0), // Clock's tickin'
     createdDate: isoDate(-1),
-    context: `## Context
+    // The live-demo task: press "Copy Context" on this one.
+    context: `## What's the story
+The header Spotify player only shows the playlist cover. Next to it we want a record icon: gold and slowly spinning while music plays, gray and still when paused.
 
-**Background**
-The Block needs a single modal for creating and editing tasks (M5 crud-modal).
+## The rules (constraints)
+- React + Tailwind only. Colors from tailwind.config.js: brand-primary (gold) and text-muted (gray).
+- Read play / pause from Spotify's iFrame API (playback_update). No login, no Premium.
+- Respect prefers-reduced-motion.
 
-**Constraints**
-- React + Tailwind only, tokens from tailwind.config.js (DESIGN.md).
-- Status is a dropdown inside the modal: no drag-and-drop.
-- Persist to localStorage via the useLocalStorage hook.
+## Already tried
+A custom \`spin-slow\` animation in tailwind.config.js: the icon turned gold but never spun, because the running dev server didn't pick up the config change.
 
-**Tried so far**
-Asked Claude Code for a TaskModal component; the first version used window.confirm for delete, which broke the dark look.
-
-**Pick up**
-Replace the browser confirm with an inline "Scrap this task for good? No takebacks." step.
+## Pick it up from here
+Use Tailwind's built-in animate-spin with a 3s duration, restart the dev server and check play / pause in the browser.
 `,
     contextTool: 'Claude',
     contextUpdatedAt: new Date(Date.now() - 2 * 3600_000).toISOString(),
   },
   {
-    id: 'seed-3',
+    id: 'seed-5',
+    title: 'Graffiti wall too loud on bright screens',
+    description: 'The background tags get distracting on high-brightness monitors.',
+    type: 'bug',
+    status: 'in-progress',
+    assignee: 'Massimo',
+    dueDate: isoDate(-2), // You late, fam
+    createdDate: isoDate(-4),
+  },
+  {
+    id: 'seed-6',
+    title: 'Recommended playlists in the player',
+    description: 'One-click buttons for my four go-to playlists, plus paste-any-link.',
+    type: 'feature',
+    status: 'in-progress',
+    assignee: 'Claude',
+    dueDate: isoDate(3), // Chillin'
+    createdDate: isoDate(-1),
+  },
+
+  // ---------- Review ----------
+  {
+    id: 'seed-7',
+    title: 'Street-crew copy in one file',
+    description: 'Every UI string moved into src/copy.js with the new voice.',
+    type: 'feature',
+    status: 'review',
+    assignee: 'Claude',
+    dueDate: isoDate(2), // Chillin'
+    createdDate: isoDate(-2),
+    context: `## What's the story
+All UI text moves into one COPY object in src/copy.js, in a "street crew" voice.
+
+## The rules (constraints)
+- Column labels stay To Do / In Progress / Review / Done (PRD §7).
+- Never change stored values or localStorage keys.
+- The button label stays exactly "Copy Context".
+
+## Already tried
+Moved every component over; a search for leftover strings came back clean.
+
+## Pick it up from here
+Read the board end to end and flag any line that sounds off.
+`,
+    contextTool: 'Claude',
+    contextUpdatedAt: new Date(Date.now() - 26 * 3600_000).toISOString(),
+  },
+  {
+    id: 'seed-8',
     title: 'Blackletter headers look blurry',
     description: 'Column headers render soft on Windows; check font smoothing.',
     type: 'bug',
     status: 'review',
     assignee: 'Massimo',
-    dueDate: isoDate(3),
-    createdDate: isoDate(-1),
+    dueDate: isoDate(0), // Clock's tickin'
+    createdDate: isoDate(-2),
   },
   {
-    id: 'seed-4',
-    title: 'Draft the Copy Context template',
-    description: 'Markdown briefing: Background / Constraints / Tried so far / Pick up.',
+    id: 'seed-9',
+    title: 'The Receipts deliverable board',
+    description: 'Four pinned cards for Presentation, Demo, Report and Documentation links.',
     type: 'feature',
-    status: 'todo',
+    status: 'review',
+    assignee: 'Claude Code',
+    dueDate: isoDate(5), // Chillin'
+    createdDate: isoDate(-2),
+  },
+
+  // ---------- Done ----------
+  {
+    id: 'seed-10',
+    title: 'Kanban board with four columns',
+    description: 'Columns from STAGES; cards show title, owner and type.',
+    type: 'feature',
+    status: 'done',
+    assignee: 'Claude Code',
+    dueDate: isoDate(-3), // Handled (done always looks neutral)
+    createdDate: isoDate(-4),
+  },
+  {
+    id: 'seed-11',
+    title: 'Add / edit / delete modal',
+    description: '"+ New Hustle" opens it empty; clicking a card opens it pre-filled.',
+    type: 'feature',
+    status: 'done',
+    assignee: 'Claude Code',
+    dueDate: isoDate(-2),
+    createdDate: isoDate(-3),
+  },
+  {
+    id: 'seed-12',
+    title: 'Black strip next to the player',
+    description: 'The switch-playlist button column painted a thick black border.',
+    type: 'bug',
+    status: 'done',
     assignee: 'Claude',
-    dueDate: isoDate(-2), // overdue on purpose, so all four due tints show on first load
-    createdDate: isoDate(0),
+    dueDate: isoDate(-1),
+    createdDate: isoDate(-1),
   },
 ];
 
@@ -279,6 +381,16 @@ function Column({ stage, tasks, today, onOpen, onHandoff, onCopied }) {
 
 export default function App() {
   const [tasks, setTasks] = useLocalStorage('swagtrack.tasks', SEED_TASKS);
+
+  // Demo reset: opening the board with ?demo swaps your saved tasks for the
+  // seed demo board (3 per column), then removes ?demo from the address.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('demo')) return;
+    setTasks(SEED_TASKS);
+    url.searchParams.delete('demo');
+    window.history.replaceState(null, '', url);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Keep the browser tab title in step with src/copy.js (index.html has the same text for first paint).
   useEffect(() => {
