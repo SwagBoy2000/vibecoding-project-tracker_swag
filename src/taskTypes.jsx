@@ -32,7 +32,7 @@ export function TypeChip({ type }) {
   return (
     <span
       title={style.tooltip}
-      className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide ${style.chip}`}
+      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide ${style.chip}`}
     >
       <Icon className="h-3 w-3" aria-hidden="true" />
       {style.label}
