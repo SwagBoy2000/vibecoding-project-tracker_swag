@@ -128,7 +128,7 @@ To keep design tight, the following are explicitly not part of `design-done`:
 
 - A dark mode toggle. Pick one mode and ship it: **The Block is dark only.**
 - Multiple themes. One brand, applied consistently.
-- Animations beyond a 200 ms fade on toast notifications (no gold shimmer, no bouncing chains).
+- Animations beyond a 200 ms fade on toast notifications and on the header Spotify player revealing over its cover, plus the slow spinning gold record while music plays (still and gray when paused; respects reduced-motion). No gold shimmer, no bouncing chains.
 - A custom icon set. Use [Lucide icons](https://lucide.dev) via Tailwind classes if you need any.
 - Photos or illustrations beyond the one graffiti wall: the background is a single inverted graffiti image at ~6% opacity (`public/graffiti-bg.jpg`, `body::before` in `src/index.css`). It must stay a faint ghost behind the board, never compete with the cards.
 

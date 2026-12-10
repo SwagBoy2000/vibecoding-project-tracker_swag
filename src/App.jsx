@@ -7,6 +7,7 @@ import { DUE_STYLES, DueBadge, DueLegend, dueState } from './dueDate.jsx';
 import CopyContextButton from './CopyContextButton.jsx';
 import AnchorBoard, { DEFAULT_ANCHORS } from './AnchorBoard.jsx';
 import { COPY } from './copy.js';
+import SoundSystem from './SoundSystem.jsx';
 
 /**
  * The Block: every task got a corner. (Vibecoding Project Tracker, built on the hackathon starter.)
@@ -351,14 +352,18 @@ export default function App() {
           <h1 className="font-gothic text-[32px] leading-none text-brand-primary">{COPY.app.name}</h1>
           <p className="text-xs text-text-muted">{COPY.app.tagline}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setEditing('new')}
-          className="flex items-center gap-1.5 rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-surface-page hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 focus:ring-offset-surface-page"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          {COPY.modal.newButton}
-        </button>
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-3 pl-8">
+          {/* M12 secret-sauce: Spotify player */}
+          <SoundSystem />
+          <button
+            type="button"
+            onClick={() => setEditing('new')}
+            className="flex items-center gap-1.5 rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-surface-page hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 focus:ring-offset-surface-page"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {COPY.modal.newButton}
+          </button>
+        </div>
       </header>
 
       <AnchorBoard anchors={anchors} onChange={updateAnchor} />

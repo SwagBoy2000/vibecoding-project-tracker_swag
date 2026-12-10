@@ -164,6 +164,23 @@ export const COPY = {
     openTitle: 'Open in a new tab',
   },
 
+  // M12 secret-sauce: Spotify embed player in the header.
+  spotify: {
+    label: 'On the speakers',
+    iframeTitle: 'Spotify player: on the speakers',
+    playing: 'Music playing',
+    pausedState: 'Music paused',
+    showPlayer: (name) => (name ? `Show the player: ${name}` : 'Show the player'),
+    swap: 'Switch the playlist',
+    recommended: 'Recommended',
+    pasteLabel: 'Or paste any Spotify link',
+    placeholder: 'Paste a Spotify playlist link…',
+    invalid: "That ain't a Spotify link. Copy it from Share → Copy link.",
+    save: 'Play it',
+    cancel: 'Nah',
+    reset: 'Back to the default',
+  },
+
   system: {
     // Not built yet: toast when a card moves into Done.
     movedToDone: { text: 'Another one.', emoji: '🏆' },
