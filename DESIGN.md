@@ -35,7 +35,7 @@ These are the colors the build milestones will reference. They are already in `t
 | Token | Hex | Where it shows up |
 |---|---|---|
 | `brand-primary` | `#D4AF37` (chain gold) | Header wordmark, "+" button fill, focus rings, column-header underline |
-| `brand-accent` | `#7DD3FC` (ice) | Highlights, hover states, links, "Copy as Prompt Context" button outline |
+| `brand-accent` | `#7DD3FC` (ice) | Highlights, hover states, links, "Copy Context" button outline |
 | `surface-page` | `#0B0B0C` (blacktop) | Page background |
 | `surface-card` | `#16161A` (velvet) | Card, modal and Anchor Board background |
 | `text-primary` | `#F2EFE9` (bone) | Body text, card titles |
@@ -103,7 +103,8 @@ Short, confident, a little bit of slang. The flavor is in the tone, but the mean
 |---|---|
 | "+" button label | "+ Drop a task" |
 | Empty column placeholder | "Quiet on the block. Drop something in." |
-| Toast after "Copy as Prompt Context" | "Copied. Pass it to the AI." |
+| "Copy Context" button label (M10) | "Copy Context" (Lucide `Copy` icon) |
+| Toast after "Copy Context" | "Copied. Pass it to the AI." |
 | Confirm-delete message | "Scrap this task for good? No takebacks." |
 | Handoff toast (M7 `task-owner`) | "Passed to {name}. They got it from here." |
 

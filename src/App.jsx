@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Crown, Disc3, Headphones, Mic } from 'lucide-react';
 
 /**
  * Vibecoding Project Tracker — starter scaffold.
@@ -13,8 +14,8 @@ import { useState, useEffect } from 'react';
  *   - M6  tag-style     : feature vs. bug color coding (uses DESIGN.md §2 colors).
  *   - M7  task-owner    : assignee badge (you or an AI teammate) + "Hand off to..." dropdown.
  *   - M8  due-tint      : color cards by due date (uses DESIGN.md §2 due-state colors).
- *   - M9  context       : a curated Context briefing field on the modal.
- *   - M10 copy-prompt   : a "Copy as Prompt Context" button that serializes the task + context.
+ *   - M9  task-context  : a curated Context briefing field on the modal.
+ *   - M10 copy-context  : a "Copy Context" button that serializes the task + context.
  *   - M11 project-deliverables : the Anchor Board above the Kanban.
  *   - M12 secret-sauce  : the one open-ended thing that makes your tracker yours.
  *
@@ -36,10 +37,10 @@ import { useState, useEffect } from 'react';
 // The four columns of the board, in render order.
 // Use these IDs everywhere — do not invent new ones.
 export const STAGES = [
-  { id: 'todo',        label: 'To Do' },
-  { id: 'in-progress', label: 'In Progress' },
-  { id: 'review',      label: 'Review' },
-  { id: 'done',        label: 'Done' },
+  { id: 'todo',        label: 'To Do',       icon: Disc3 },
+  { id: 'in-progress', label: 'In Progress', icon: Mic },
+  { id: 'review',      label: 'Review',      icon: Headphones },
+  { id: 'done',        label: 'Done',        icon: Crown },
 ];
 
 // Replace these placeholders with your name and your AI teammates from PRD §8 before M4.
@@ -73,44 +74,130 @@ export function useLocalStorage(key, initialValue) {
   return [value, setValue];
 }
 
+/** ISO date 'YYYY-MM-DD', offset by a number of days from today. */
+function isoDate(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+// Seed tasks shown on first load. Due dates are relative to today so the
+// due-date tint (M8) always has something to show.
+/** @type {Task[]} */
+const SEED_TASKS = [
+  {
+    id: 'seed-1',
+    title: 'Build the Kanban board',
+    description: 'Four columns from STAGES, cards show title and assignee.',
+    type: 'feature',
+    status: 'done',
+    assignee: 'Claude Code',
+    dueDate: isoDate(-1),
+    createdDate: isoDate(-2),
+  },
+  {
+    id: 'seed-2',
+    title: 'Add / edit task modal',
+    description: '"+" opens an empty modal, clicking a card opens it pre-filled.',
+    type: 'feature',
+    status: 'in-progress',
+    assignee: 'Claude Code',
+    dueDate: isoDate(1),
+    createdDate: isoDate(-1),
+  },
+  {
+    id: 'seed-3',
+    title: 'Blackletter headers look blurry',
+    description: 'Column headers render soft on Windows; check font smoothing.',
+    type: 'bug',
+    status: 'review',
+    assignee: 'Massimo',
+    dueDate: isoDate(3),
+    createdDate: isoDate(-1),
+  },
+  {
+    id: 'seed-4',
+    title: 'Draft the Copy Context template',
+    description: 'Markdown briefing: Background / Constraints / Tried so far / Pick up.',
+    type: 'feature',
+    status: 'todo',
+    assignee: 'Claude',
+    dueDate: isoDate(5),
+    createdDate: isoDate(0),
+  },
+];
+
+function TaskCard({ task }) {
+  return (
+    <article className="rounded-md border border-surface-border bg-surface-card p-3 transition-colors hover:border-brand-primary">
+      <h3 className="text-sm font-medium leading-snug text-text-primary">{task.title}</h3>
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <span className="text-xs text-text-muted">{task.assignee}</span>
+        <span className="font-mono text-[11px] uppercase tracking-wide text-text-muted">
+          {task.type}
+        </span>
+      </div>
+    </article>
+  );
+}
+
+function Column({ stage, tasks }) {
+  const Icon = stage.icon;
+  return (
+    <section className="flex min-h-[24rem] flex-col rounded-lg bg-surface-card/40 p-3">
+      <header className="mb-3 flex items-center gap-2 border-b border-brand-primary/40 pb-2">
+        <Icon className="h-4 w-4 text-brand-primary" aria-hidden="true" />
+        <h2 className="font-gothic text-[22px] leading-none text-text-primary">{stage.label}</h2>
+        <span className="ml-auto font-mono text-xs text-text-muted">{tasks.length}</span>
+      </header>
+
+      {tasks.length === 0 ? (
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-md border border-dashed border-surface-border p-6 text-center text-xs text-text-muted">
+          <Disc3 className="h-6 w-6 opacity-40" aria-hidden="true" />
+          Quiet on the block. Drop something in.
+        </div>
+      ) : (
+        <div className="flex flex-col gap-2">
+          {tasks.map((task) => (
+            <TaskCard key={task.id} task={task} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function App() {
-  // TODO M4 data-model:
-  //   const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', [/* 3-4 seed tasks */]);
-  //
+  const [tasks] = useLocalStorage('swagtrack.tasks', SEED_TASKS);
+
   // TODO M5 crud-modal:
   //   const [editing, setEditing] = useState(null);
   //
   // TODO M11 project-deliverables:
-  //   const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', [...]);
+  //   const [anchors, setAnchors] = useLocalStorage('swagtrack.anchors', [...]);
 
   return (
-    <div className="min-h-screen p-6">
-      <header className="mb-6 flex items-end justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            Vibecoding Project Tracker
-          </h1>
-          <p className="text-sm text-slate-500">
-            {/* Replace this line with your tracker name from PRD §11. */}
-            Starter
-          </p>
+    <div className="min-h-screen px-8 py-6">
+      <header className="mb-6 flex items-end justify-between border-b border-brand-primary pb-4">
+        <div className="flex items-baseline gap-3">
+          <Crown className="h-6 w-6 self-center text-brand-primary" aria-hidden="true" />
+          <h1 className="font-gothic text-[32px] leading-none text-brand-primary">SwagTrack</h1>
+          <p className="text-xs text-text-muted">The most swag tracker from the hood.</p>
         </div>
+        {/* TODO M5 crud-modal: "+ Drop a task" button goes here. */}
       </header>
 
       {/* TODO M11 project-deliverables: render the Anchor Board (Presentation / Demo / Report / Documentation) above the board. */}
 
-      {/*
-        TODO M4 data-model:
-          Render a Kanban board with the four columns from STAGES.
-          Each column should display the tasks whose status matches its id.
-          Pre-populate 3-4 mock tasks so the board isn't empty on first load.
-
-        TODO M5 crud-modal:
-          Add a "+" button that opens a modal with every Task field.
-          Clicking a card should open the same modal in edit mode.
-      */}
-      <main className="flex h-64 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 text-slate-400">
-        Build the four-column board here · M4
+      <main className="grid grid-cols-4 gap-4">
+        {STAGES.map((stage) => (
+          <Column
+            key={stage.id}
+            stage={stage}
+            tasks={tasks.filter((t) => t.status === stage.id)}
+          />
+        ))}
       </main>
     </div>
   );

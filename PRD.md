@@ -115,8 +115,8 @@ You own every milestone. Work through them in this order. The last column is opt
 | 6 | `tag-style` | Feature / bug colors | Claude Code |
 | 7 | `task-owner` | Owner indicator + handoff (you or an AI teammate) | Claude Code |
 | 8 | `due-tint` | Due-date color tinting | Claude Code |
-| 9 | `context` | Context field on the task modal | Claude Code |
-| 10 | `copy-prompt` | "Copy as Prompt Context" button | Claude (Markdown template) + Claude Code (button) |
+| 9 | `task-context` | Context field on the task modal | Claude Code |
+| 10 | `copy-context` | "Copy Context" button | Claude (Markdown template) + Claude Code (button) |
 | 11 | `project-deliverables` | Deliverable Anchor Board | Claude Code |
 | 12 | `secret-sauce` | The one thing that makes it yours | none: the idea is yours |
 | 13 | `pitch-ready` | Demo + pitch rehearsal | none: your own voice |
@@ -140,11 +140,9 @@ Keep the Context field of each real task up to date as you work. By the end of t
 
 ## 11. Project identity
 
-Fill in: https://vibecoding-project-tracker-swag.vercel.app
-
 - **Tracker name:** SwagTrack
 - **Tagline (one sentence):** The most swag tracker from the hood.
-- **Tracker URL after deploy:** Pending: added after the Vercel deploy (Vercel will give it to you)
+- **Tracker URL after deploy:** https://vibecoding-project-tracker-swag.vercel.app
 
 ## 12. Out of scope (do not build)
 
