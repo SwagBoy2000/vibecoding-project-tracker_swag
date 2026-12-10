@@ -1,6 +1,6 @@
-# Vibecoding Project Tracker — Design
+# SwagTrack — Design
 
-**Status:** Hackathon starter design doc · fill in the **`<TODO>`** sections before you tag `design-done`.
+**Status:** Filled in by Massimo (`SwagBoy2000`) · colors and fonts are in `tailwind.config.js` · ready to tag `design-done`.
 
 **Why this file exists.** This tracker is your tool. It should look like *your* tool — not a generic Kanban with default Tailwind blue. Twenty minutes of design decisions here will be visible on every screen for as long as you use this tracker.
 
@@ -10,105 +10,118 @@
 
 ## 1. Mood / vibe
 
-One sentence that captures the feeling the tracker should leave you with.
+Dark, clean and confident: a quiet black board where the swag lives in the details (gold-chain accents, Old English blackletter titles, hip-hop iconography), never in clutter.
 
-`<TODO>`
+**Design rule of thumb:** 90% clean dark UI, 10% hood flavor. The flavor goes in headings, icons, accents and microcopy; the layout, spacing and body text stay calm and readable.
 
-Two or three references that capture the vibe (links to dribbble shots, screenshots of apps you admire, Pinterest boards — anything visual):
+References that capture the vibe:
 
-- `<TODO>`
-- `<TODO>`
-- `<TODO>`
+- **Old English / blackletter lettering** as seen on classic hip-hop album covers, mixtape art and tattoo flash: the source for our headings and wordmark.
+- **Gold chain and jewelry product shots on black velvet**: the source for the palette (deep black, warm gold, icy highlights).
+- **Dark-mode music apps and Linear's dark UI**: the source for the "clean" half: flat surfaces, thin borders, generous spacing.
 
 Anti-references — what we are explicitly **not** trying to look like:
 
-- `<TODO>`
+- A default-Tailwind-blue, white-background Kanban (Trello / Jira look).
+- Graffiti-wallpaper overload: spray-paint textures, brick backgrounds, cartoon bling, gradients everywhere. Swag is an accent, not a wallpaper.
+- Blackletter in body text or ALL CAPS blackletter: it becomes unreadable.
 
 ## 2. Color palette
 
-These are the colors the build milestones will reference. Once chosen, paste the hex values into `tailwind.config.js` so you and your AI teammates can use Tailwind utility classes (e.g. `bg-brand-primary`, `border-due-warning`).
+These are the colors the build milestones will reference. They are already in `tailwind.config.js`, so use Tailwind utility classes (e.g. `bg-brand-primary`, `border-due-warning`).
 
 ### Brand
 
 | Token | Hex | Where it shows up |
 |---|---|---|
-| `brand-primary` | `<TODO>` | Header, "+" button, focus rings |
-| `brand-accent` | `<TODO>` | Highlights, hover states, links |
-| `surface-page` | `<TODO>` | Page background |
-| `surface-card` | `<TODO>` | Card background |
-| `text-primary` | `<TODO>` | Body text |
-| `text-muted` | `<TODO>` | Captions, dates, counts |
+| `brand-primary` | `#D4AF37` (chain gold) | Header wordmark, "+" button fill, focus rings, column-header underline |
+| `brand-accent` | `#7DD3FC` (ice) | Highlights, hover states, links, "Copy as Prompt Context" button outline |
+| `surface-page` | `#0B0B0C` (blacktop) | Page background |
+| `surface-card` | `#16161A` (velvet) | Card, modal and Anchor Board background |
+| `text-primary` | `#F2EFE9` (bone) | Body text, card titles |
+| `text-muted` | `#8A8A93` (smoke) | Captions, dates, counts, placeholders |
+
+Supporting (non-token) values: card borders use `#26262C`; on gold fills, text is `surface-page` black, never white.
 
 ### Task type (M6 `tag-style`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `type-feature` | `<TODO>` | Cards tagged `feature` (accent stripe + icon) |
-| `type-bug` | `<TODO>` | Cards tagged `bug` (accent stripe + icon) |
+| `type-feature` | `#22C55E` (money green) | Cards tagged `feature` (left accent stripe + Lucide `Sparkles` icon) |
+| `type-bug` | `#F43F5E` (siren red) | Cards tagged `bug` (left accent stripe + Lucide `Bug` icon) |
+
+Color is never the only signal: the icon and the text label always come along.
 
 ### Due-date states (M8 `due-tint`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `due-safe` | `<TODO>` | More than 2 days out |
-| `due-warning` | `<TODO>` | Less than 24 hours |
-| `due-overdue` | `<TODO>` | Past due |
-| `due-neutral` | `<TODO>` | Done (overrides date) |
+| `due-safe` | `#94A3B8` (chill slate) | More than 2 days out |
+| `due-warning` | `#F59E0B` (amber) | Less than 24 hours |
+| `due-overdue` | `#DC2626` (red) + Lucide `Flame` icon | Past due |
+| `due-neutral` | `#52525B` (zinc) | Done (overrides date) |
+
+Contrast check: bone on blacktop ≈ 17:1, gold on blacktop ≈ 9:1, smoke on velvet ≈ 5:1. All pass WCAG AA for their sizes.
 
 ## 3. Typography
 
 | Role | Font | Why |
 |---|---|---|
-| Heading | `<TODO>` | `<TODO one sentence>` |
-| Body | `<TODO>` | `<TODO one sentence>` |
-| Monospace (tags, badges, code) | `<TODO>` | `<TODO one sentence>` |
+| Heading | **UnifrakturMaguntia** (Google Fonts, blackletter) | The Old English look from album covers and tattoo lettering; it delivers the "gothic title" vibe instantly. |
+| Body | **Inter** (Google Fonts) | Neutral, very readable at 14 px on dark backgrounds; it keeps the "clean" half of the vibe. |
+| Monospace (tags, badges, code) | **JetBrains Mono** (Google Fonts) | Crisp for type badges, dates and the prompt-context preview; it feels like a tool, not a toy. |
 
-Suggested sizes (override only if the design demands it):
+Tailwind classes: `font-gothic`, `font-sans`, `font-mono`.
 
-- Page title: 24 px / semibold
-- Section header: 16 px / semibold uppercase
-- Card title: 14 px / medium
-- Body: 14 px / regular
-- Caption: 12 px / regular muted
+Sizes (adjusted for blackletter):
+
+- Page title / wordmark: 32 px, blackletter, gold
+- Column header ("To Do", "In Progress", "Review", "Done"): 22 px, blackletter, **title case, never uppercase**
+- Card title: 14 px / medium, Inter
+- Body: 14 px / regular, Inter
+- Caption: 12 px / regular, `text-muted`, JetBrains Mono for dates and counts
+
+Blackletter is only for the wordmark, column headers, the Anchor Board title and the modal title. Everything else is Inter.
 
 ## 4. Component principles
 
-One short sentence per element. These set the tone for the build phase. The modal and the anchor board should both feel like they came from this doc, whichever AI teammate generated them.
+One short sentence per element. The modal and the anchor board should both feel like they came from this doc, whichever AI teammate generated them.
 
-- **Cards:** `<TODO>` (e.g. "Light, almost weightless; the only weight is from a 1px border, no shadow except on hover.")
-- **Buttons:** `<TODO>` (e.g. "Solid fill, no gradient, generous padding, rounded-md.")
-- **Modal:** `<TODO>` (e.g. "Centered, max-width-md, slate-900 backdrop at 50% opacity.")
-- **Empty states:** `<TODO>` (e.g. "Dashed border, muted text, never sad.")
-- **Drag affordance (if used):** `<TODO>` (e.g. "None — we use a status dropdown.")
+- **Cards:** Flat velvet (`surface-card`) with a 1px `#26262C` border and a 3px left stripe in the task-type color; on hover the border turns gold. No shadows.
+- **Buttons:** Primary buttons are solid gold with black text, rounded-md and generous padding; secondary buttons are ghost buttons with an ice outline. No gradients.
+- **Modal:** Centered, max-w-md, velvet panel with a thin gold top border and a blackletter title, over a black backdrop at 70% opacity.
+- **Empty states:** Dashed `#26262C` border, muted text, a faded Lucide `Disc3` (record) icon; confident, never sad.
+- **Drag affordance (if used):** None. Status changes through a dropdown on the card, which keeps the board clean.
+- **Hip-hop iconography (Lucide only):** Column headers each get one icon: To Do `Disc3`, In Progress `Mic`, Review `Headphones`, Done `Crown`. Anchor Board slots: Presentation `Speaker`, Demo `Radio`, Report `NotebookPen`, Documentation `Gem`.
+- **"Chain" divider:** The header and the Anchor Board are separated from the board by a 1px gold line; this is the only decorative line in the UI.
 
 ## 5. Voice / microcopy
 
-Three lines of microcopy that capture the tone of the product. Keep it short — these are the words a stressed user reads at 11pm.
+Short, confident, a little bit of slang. The flavor is in the tone, but the meaning is always clear at 11pm. The column labels stay exactly as the PRD §7 requires.
 
 | Where | Text |
 |---|---|
-| "+" button label | `<TODO>` (e.g. "+ Task" or "Add task" or "New") |
-| Empty column placeholder | `<TODO>` (e.g. "Nothing here yet — keep going.") |
-| Toast after "Copy as Prompt Context" | `<TODO>` (e.g. "Copied. Now paste it into the AI.") |
-| Confirm-delete message | `<TODO>` (e.g. "Delete this task? You can't undo.") |
-| Handoff toast (M7 `task-owner`) | `<TODO>` (e.g. "Handed off to {name}. They've got it.") |
+| "+" button label | "+ Drop a task" |
+| Empty column placeholder | "Quiet on the block. Drop something in." |
+| Toast after "Copy as Prompt Context" | "Copied. Pass it to the AI." |
+| Confirm-delete message | "Scrap this task for good? No takebacks." |
+| Handoff toast (M7 `task-owner`) | "Passed to {name}. They got it from here." |
 
 ## 6. Logo / wordmark
 
-The tracker probably doesn't need a logo, but it does need a name and a wordmark style.
-
-- **Product name:** `<TODO>` (match PRD §11 project identity)
-- **Wordmark style:** `<TODO>` (e.g. "Just the name in the heading font, brand-primary color, no icon.")
+- **Product name:** SwagTrack (matches PRD §11). Tagline: "The most swag tracker from the hood."
+- **Wordmark style:** "SwagTrack" in UnifrakturMaguntia, 32 px, chain gold, with a small gold Lucide `Crown` icon in front of it; the tagline sits next to it in 12 px Inter, `text-muted`.
 
 ## 7. Out of scope (this hackathon)
 
 To keep design tight, the following are explicitly not part of `design-done`:
 
-- A dark mode toggle. Pick one mode and ship it.
+- A dark mode toggle. Pick one mode and ship it: **SwagTrack is dark only.**
 - Multiple themes. One brand, applied consistently.
-- Animations beyond a 200 ms fade on toast notifications.
+- Animations beyond a 200 ms fade on toast notifications (no gold shimmer, no bouncing chains).
 - A custom icon set. Use [Lucide icons](https://lucide.dev) via Tailwind classes if you need any.
+- Background textures, photos or illustrations: the hip-hop imagery comes only from type, color and Lucide icons.
 
 ---
 
-*DESIGN.md version: hackathon-starter v1*
+*DESIGN.md version: hackathon-starter v1 · SwagTrack edition*
