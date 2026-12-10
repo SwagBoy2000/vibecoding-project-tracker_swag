@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Crown, Disc3, Headphones, Mic, Plus } from 'lucide-react';
 import TaskModal from './TaskModal.jsx';
 import { TYPE_STYLES, TypeChip } from './taskTypes.jsx';
+import { Avatar, memberStyle } from './team.jsx';
 
 /**
  * Vibecoding Project Tracker — starter scaffold.
@@ -130,24 +131,88 @@ const SEED_TASKS = [
   },
 ];
 
-function TaskCard({ task, onOpen }) {
+function TaskCard({ task, onOpen, onHandoff }) {
   const typeStyle = TYPE_STYLES[task.type] ?? TYPE_STYLES.feature;
   return (
-    <button
-      type="button"
-      onClick={() => onOpen(task)}
-      className={`w-full rounded-md border border-l-[3px] border-surface-border ${typeStyle.stripe} bg-surface-card p-3 text-left transition-colors hover:border-y-brand-accent hover:border-r-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-accent`}
+    <article
+      className={`rounded-md border border-l-[3px] border-surface-border ${typeStyle.stripe} bg-surface-card transition-colors hover:border-y-brand-accent hover:border-r-brand-accent focus-within:border-y-brand-accent focus-within:border-r-brand-accent`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="text-sm font-medium leading-snug text-text-primary">{task.title}</h3>
-        <TypeChip type={task.type} />
+      <button
+        type="button"
+        onClick={() => onOpen(task)}
+        className="block w-full px-3 pt-3 text-left focus:outline-none"
+      >
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-sm font-medium leading-snug text-text-primary">{task.title}</h3>
+          <TypeChip type={task.type} />
+        </div>
+      </button>
+
+      {/* M7 task-owner: who's on it + one-dropdown handoff */}
+      <div className="flex items-center justify-between gap-2 px-3 pb-3 pt-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <Avatar name={task.assignee} />
+          <span className="truncate text-xs text-text-primary">{task.assignee}</span>
+        </div>
+        <select
+          aria-label={`Hand off "${task.title}" to…`}
+          value=""
+          onChange={(e) => e.target.value && onHandoff(task, e.target.value)}
+          className="max-w-[7.5rem] cursor-pointer rounded border border-surface-border bg-surface-page px-1.5 py-0.5 text-[11px] text-text-muted hover:border-brand-accent hover:text-brand-accent focus:border-brand-accent focus:outline-none"
+        >
+          <option value="" disabled>Hand off to…</option>
+          {TEAM.filter((name) => name !== task.assignee).map((name) => (
+            <option key={name} value={name}>{name}</option>
+          ))}
+        </select>
       </div>
-      <div className="mt-2 text-xs text-text-muted">{task.assignee}</div>
-    </button>
+    </article>
   );
 }
 
-function Column({ stage, tasks, onOpen }) {
+/** M7 optional: what each teammate is currently driving (open tasks only). */
+function DrivingStrip({ tasks }) {
+  return (
+    <section aria-label="Who's driving" className="mb-6 flex flex-wrap items-center gap-3">
+      <span className="font-gothic text-lg leading-none text-text-muted">Who's Driving</span>
+      {TEAM.map((name) => {
+        const open = tasks.filter((t) => t.assignee === name && t.status !== 'done').length;
+        return (
+          <div
+            key={name}
+            className="flex items-center gap-2 rounded-full border border-surface-border bg-surface-card py-1 pl-1 pr-3"
+          >
+            <Avatar name={name} size="md" />
+            <div className="leading-tight">
+              <div className="text-xs text-text-primary">{name}</div>
+              <div className="font-mono text-[10px] text-text-muted">
+                {memberStyle(name).role} · {open} open
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+/** Bottom-center toast; fades in over 200 ms (DESIGN.md §7), gone after 2.5 s. */
+function Toast({ toast }) {
+  if (!toast) return null;
+  return (
+    <div
+      key={toast.id}
+      role="status"
+      aria-live="polite"
+      className="animate-toast-in fixed bottom-6 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2 rounded-md border border-brand-primary bg-surface-card px-4 py-2 text-sm text-text-primary shadow-2xl"
+    >
+      {toast.name && <Avatar name={toast.name} />}
+      {toast.message}
+    </div>
+  );
+}
+
+function Column({ stage, tasks, onOpen, onHandoff }) {
   const Icon = stage.icon;
   return (
     <section className="flex min-h-[24rem] flex-col rounded-lg bg-surface-card/40 p-3">
@@ -165,7 +230,7 @@ function Column({ stage, tasks, onOpen }) {
       ) : (
         <div className="flex flex-col gap-2">
           {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} onOpen={onOpen} />
+            <TaskCard key={task.id} task={task} onOpen={onOpen} onHandoff={onHandoff} />
           ))}
         </div>
       )}
@@ -180,9 +245,28 @@ export default function App() {
   const [editing, setEditing] = useState(null);
   const closeModal = useCallback(() => setEditing(null), []);
 
+  // M7 task-owner: toast acknowledges every reassignment.
+  const [toast, setToast] = useState(null);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 2500);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  function announceHandoff(name) {
+    setToast({ id: Date.now(), name, message: `Passed to ${name}. They got it from here.` });
+  }
+
+  function handoff(task, name) {
+    setTasks((all) => all.map((t) => (t.id === task.id ? { ...t, assignee: name } : t)));
+    announceHandoff(name);
+  }
+
   function saveTask(task) {
     if (task.id) {
+      const before = tasks.find((t) => t.id === task.id);
       setTasks((all) => all.map((t) => (t.id === task.id ? task : t)));
+      if (before && before.assignee !== task.assignee) announceHandoff(task.assignee);
     } else {
       const id = globalThis.crypto?.randomUUID?.() ?? String(Date.now());
       setTasks((all) => [...all, { ...task, id, createdDate: isoDate(0) }]);
@@ -218,6 +302,8 @@ export default function App() {
 
       {/* TODO M11 project-deliverables: render the Anchor Board (Presentation / Demo / Report / Documentation) above the board. */}
 
+      <DrivingStrip tasks={tasks} />
+
       <main className="grid grid-cols-4 gap-4">
         {STAGES.map((stage) => (
           <Column
@@ -225,6 +311,7 @@ export default function App() {
             stage={stage}
             tasks={tasks.filter((t) => t.status === stage.id)}
             onOpen={setEditing}
+            onHandoff={handoff}
           />
         ))}
       </main>
@@ -239,6 +326,8 @@ export default function App() {
           onClose={closeModal}
         />
       )}
+
+      <Toast toast={toast} />
     </div>
   );
 }

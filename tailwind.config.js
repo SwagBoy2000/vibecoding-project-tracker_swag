@@ -32,6 +32,13 @@ export default {
         feature: '#E6B422',
         bug: '#D0151F',
       },
+      // Toasts fade in over 200 ms: the only animation allowed (DESIGN.md §7).
+      keyframes: {
+        'toast-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+      },
+      animation: {
+        'toast-in': 'toast-in 200ms ease-out',
+      },
       fontFamily: {
         gothic: ['"UnifrakturMaguntia"', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
