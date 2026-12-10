@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Trash2, X } from 'lucide-react';
 import { TYPE_STYLES, TypeChip } from './taskTypes.jsx';
 import { AI_TOOLS, CONTEXT_TEMPLATE, timeAgo } from './context.js';
+import CopyContextButton from './CopyContextButton.jsx';
 
 /**
  * Add / edit modal for a single task (M5 crud-modal).
@@ -19,7 +20,7 @@ const FIELD =
   'placeholder:text-text-muted focus:border-brand-primary focus:outline-none focus:ring-1 focus:ring-brand-primary';
 const LABEL = 'mb-1 block text-xs font-medium text-text-muted';
 
-export default function TaskModal({ task, stages, team, onSave, onDelete, onClose }) {
+export default function TaskModal({ task, stages, team, onSave, onDelete, onClose, onCopied }) {
   const isEdit = Boolean(task);
   const [form, setForm] = useState(() => ({
     title: task?.title ?? '',
@@ -170,10 +171,17 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
               <label htmlFor="task-context" className="font-gothic text-xl leading-none text-brand-primary">
                 Context
               </label>
-              <span className="font-mono text-[11px] text-text-muted" aria-live="polite">
-                {form.contextUpdatedAt ? `last updated ${timeAgo(form.contextUpdatedAt)}` : 'not edited yet'}
-              </span>
+              <CopyContextButton
+                // copies what's in the form right now, including unsaved edits
+                task={{ ...task, ...form, contextTool: form.contextTool || null }}
+                stages={stages}
+                onCopied={onCopied}
+                size="md"
+              />
             </div>
+            <p className="mb-1 font-mono text-[11px] text-text-muted" aria-live="polite">
+              {form.contextUpdatedAt ? `last updated ${timeAgo(form.contextUpdatedAt)}` : 'not edited yet'}
+            </p>
             <p className="mb-2 text-xs text-text-muted">
               Markdown briefing: what the next AI (or future you) needs to pick this up.
             </p>

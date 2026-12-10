@@ -4,6 +4,7 @@ import TaskModal from './TaskModal.jsx';
 import { TYPE_STYLES, TypeChip } from './taskTypes.jsx';
 import { Avatar, memberStyle } from './team.jsx';
 import { DUE_STYLES, DueBadge, DueLegend, dueState } from './dueDate.jsx';
+import CopyContextButton from './CopyContextButton.jsx';
 
 /**
  * Vibecoding Project Tracker — starter scaffold.
@@ -150,7 +151,7 @@ Replace the browser confirm with an inline "Scrap this task for good? No takebac
   },
 ];
 
-function TaskCard({ task, today, onOpen, onHandoff }) {
+function TaskCard({ task, today, onOpen, onHandoff, onCopied }) {
   const typeStyle = TYPE_STYLES[task.type] ?? TYPE_STYLES.feature;
   const due = dueState(task, today); // M8 due-tint
   return (
@@ -170,10 +171,13 @@ function TaskCard({ task, today, onOpen, onHandoff }) {
           </h3>
           <TypeChip type={task.type} />
         </div>
-        <div className="mt-2">
-          <DueBadge task={task} today={today} />
-        </div>
       </button>
+
+      {/* M8 due badge + M10 Copy Context */}
+      <div className="flex min-h-[22px] items-center justify-between gap-2 px-3 pt-2">
+        <DueBadge task={task} today={today} />
+        <CopyContextButton task={task} stages={STAGES} onCopied={onCopied} />
+      </div>
 
       {/* M7 task-owner: who's on it + one-dropdown handoff */}
       <div className="flex items-center justify-between gap-2 px-3 pb-3 pt-2">
@@ -239,7 +243,7 @@ function Toast({ toast }) {
   );
 }
 
-function Column({ stage, tasks, today, onOpen, onHandoff }) {
+function Column({ stage, tasks, today, onOpen, onHandoff, onCopied }) {
   const Icon = stage.icon;
   return (
     <section className="flex min-h-[24rem] flex-col rounded-lg bg-surface-card/40 p-3">
@@ -257,7 +261,7 @@ function Column({ stage, tasks, today, onOpen, onHandoff }) {
       ) : (
         <div className="flex flex-col gap-2">
           {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} today={today} onOpen={onOpen} onHandoff={onHandoff} />
+            <TaskCard key={task.id} task={task} today={today} onOpen={onOpen} onHandoff={onHandoff} onCopied={onCopied} />
           ))}
         </div>
       )}
@@ -287,6 +291,14 @@ export default function App() {
     const timer = setTimeout(() => setToast(null), 2500);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  // M10 copy-context: confirm (or explain) every copy.
+  function announceCopy(ok) {
+    setToast({
+      id: Date.now(),
+      message: ok ? 'Copied. Pass it to the AI.' : "Couldn't copy. Your browser blocked the clipboard.",
+    });
+  }
 
   function announceHandoff(name) {
     setToast({ id: Date.now(), name, message: `Passed to ${name}. They got it from here.` });
@@ -351,6 +363,7 @@ export default function App() {
             today={today}
             onOpen={setEditing}
             onHandoff={handoff}
+            onCopied={announceCopy}
           />
         ))}
       </main>
@@ -363,6 +376,7 @@ export default function App() {
           onSave={saveTask}
           onDelete={deleteTask}
           onClose={closeModal}
+          onCopied={announceCopy}
         />
       )}
 

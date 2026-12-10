@@ -21,6 +21,62 @@ Prompts that worked or failed, and what came out.
 The very next step for whoever (human or AI) takes this on.
 `;
 
+/**
+ * M10 copy-context: turn a task into a Markdown briefing that reads naturally
+ * when pasted into Claude / ChatGPT / Cursor.
+ * `stages` is the STAGES list from App.jsx (for human-readable status labels).
+ */
+export function taskToMarkdown(task, stages = []) {
+  const status = stages.find((s) => s.id === task.status)?.label ?? task.status;
+  const meta = [
+    `**Type:** ${task.type === 'bug' ? 'Bug' : 'Feature'}`,
+    `**Status:** ${status}`,
+    `**Owner:** ${task.assignee}`,
+    task.dueDate && `**Due:** ${task.dueDate}`,
+    task.contextTool && `**Last worked on in:** ${task.contextTool}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+  const context = (task.context ?? '').trim();
+  const contextBlock = !context
+    ? '## Context\n\n_No context written yet._'
+    : /^#{1,6}\s*context\b/i.test(context)
+      ? context // already starts with its own "## Context" heading (template)
+      : `## Context\n\n${context}`;
+
+  return [
+    `# Task: ${task.title}`,
+    meta,
+    '## Description',
+    task.description?.trim() || '_No description._',
+    contextBlock,
+    '---',
+    /\*\*pick up\*\*/i.test(context)
+      ? "I'm picking this task up with you. Read the briefing above and continue from **Pick up**."
+      : "I'm picking this task up with you. Read the briefing above and help me continue.",
+  ].join('\n\n') + '\n';
+}
+
+/** Copy text to the clipboard; falls back to execCommand on older/insecure pages. */
+export async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  }
+}
+
 /** "just now", "5 min ago", "2 h ago", "3 days ago" for an ISO timestamp. */
 export function timeAgo(iso, now = new Date()) {
   const seconds = Math.max(0, Math.round((now - new Date(iso)) / 1000));
