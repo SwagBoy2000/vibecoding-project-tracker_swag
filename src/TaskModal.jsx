@@ -1,0 +1,201 @@
+import { useEffect, useRef, useState } from 'react';
+import { Trash2, X } from 'lucide-react';
+
+/**
+ * Add / edit modal for a single task (M5 crud-modal).
+ *
+ * - `task` is the task being edited, or null when creating a new one.
+ * - `onSave` receives the full task object (new or updated).
+ * - `onDelete` receives the task id; only shown in edit mode.
+ *
+ * Styling follows DESIGN.md §4: centered, max-w-md, velvet panel with a thin
+ * gold top border and a blackletter title, over a 70% black backdrop.
+ */
+
+const FIELD =
+  'w-full rounded-md border border-surface-border bg-surface-page px-3 py-2 text-sm text-text-primary ' +
+  'placeholder:text-text-muted focus:border-brand-primary focus:outline-none focus:ring-1 focus:ring-brand-primary';
+const LABEL = 'mb-1 block text-xs font-medium text-text-muted';
+
+export default function TaskModal({ task, stages, team, onSave, onDelete, onClose }) {
+  const isEdit = Boolean(task);
+  const [form, setForm] = useState(() => ({
+    title: task?.title ?? '',
+    description: task?.description ?? '',
+    type: task?.type ?? 'feature',
+    status: task?.status ?? 'todo',
+    assignee: task?.assignee ?? team[0],
+    dueDate: task?.dueDate ?? '',
+  }));
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const titleRef = useRef(null);
+
+  // Focus the title on open, close on Escape.
+  useEffect(() => {
+    titleRef.current?.focus();
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
+  const canSave = form.title.trim().length > 0;
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!canSave) return;
+    onSave({
+      ...task, // keeps id, createdDate and any later fields (context, …) when editing
+      ...form,
+      title: form.title.trim(),
+      description: form.description.trim(),
+      dueDate: form.dueDate || null,
+    });
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <form
+        onSubmit={handleSubmit}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="task-modal-title"
+        className="w-full max-w-md rounded-lg border border-surface-border border-t-2 border-t-brand-primary bg-surface-card p-6 shadow-2xl"
+      >
+        <header className="mb-5 flex items-center justify-between">
+          <h2 id="task-modal-title" className="font-gothic text-[26px] leading-none text-brand-primary">
+            {isEdit ? 'Edit Task' : 'New Task'}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="rounded-md p-1 text-text-muted hover:text-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-primary"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </header>
+
+        <div className="space-y-4">
+          <div>
+            <label htmlFor="task-title" className={LABEL}>Title</label>
+            <input
+              id="task-title"
+              ref={titleRef}
+              className={FIELD}
+              value={form.title}
+              onChange={set('title')}
+              placeholder="What needs doing?"
+              required
+            />
+          </div>
+
+          <div>
+            <label htmlFor="task-description" className={LABEL}>Description</label>
+            <textarea
+              id="task-description"
+              className={`${FIELD} min-h-[80px] resize-y`}
+              value={form.description}
+              onChange={set('description')}
+              placeholder="A line or two of detail."
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="task-type" className={LABEL}>Type</label>
+              <select id="task-type" className={FIELD} value={form.type} onChange={set('type')}>
+                <option value="feature">Feature</option>
+                <option value="bug">Bug</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="task-status" className={LABEL}>Status</label>
+              <select id="task-status" className={FIELD} value={form.status} onChange={set('status')}>
+                {stages.map((s) => (
+                  <option key={s.id} value={s.id}>{s.label}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="task-assignee" className={LABEL}>Assignee</label>
+              <select id="task-assignee" className={FIELD} value={form.assignee} onChange={set('assignee')}>
+                {team.map((name) => (
+                  <option key={name} value={name}>{name}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="task-due" className={LABEL}>Due date</label>
+              <input
+                id="task-due"
+                type="date"
+                className={`${FIELD} [color-scheme:dark]`}
+                value={form.dueDate}
+                onChange={set('dueDate')}
+              />
+            </div>
+          </div>
+
+          {isEdit && (
+            <p className="font-mono text-[11px] text-text-muted">Created {task.createdDate}</p>
+          )}
+        </div>
+
+        <footer className="mt-6 flex items-center gap-2">
+          {isEdit &&
+            (confirmDelete ? (
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-due-overdue">Scrap this task for good? No takebacks.</span>
+                <button
+                  type="button"
+                  onClick={() => onDelete(task.id)}
+                  className="rounded-md bg-due-overdue px-3 py-1.5 text-xs font-semibold text-text-primary hover:brightness-110"
+                >
+                  Delete
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(false)}
+                  className="px-2 py-1.5 text-xs text-text-muted hover:text-text-primary"
+                >
+                  Keep
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmDelete(true)}
+                className="flex items-center gap-1 rounded-md px-2 py-1.5 text-xs text-text-muted hover:text-due-overdue"
+              >
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                Delete
+              </button>
+            ))}
+
+          {!confirmDelete && (
+            <div className="ml-auto flex gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-md border border-brand-accent/60 px-4 py-2 text-sm text-brand-accent hover:bg-brand-accent/10"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={!canSave}
+                className="rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-surface-page hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {isEdit ? 'Save' : 'Drop it'}
+              </button>
+            </div>
+          )}
+        </footer>
+      </form>
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
-import { Crown, Disc3, Headphones, Mic } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { Crown, Disc3, Headphones, Mic, Plus } from 'lucide-react';
+import TaskModal from './TaskModal.jsx';
 
 /**
  * Vibecoding Project Tracker — starter scaffold.
@@ -128,9 +129,13 @@ const SEED_TASKS = [
   },
 ];
 
-function TaskCard({ task }) {
+function TaskCard({ task, onOpen }) {
   return (
-    <article className="rounded-md border border-surface-border bg-surface-card p-3 transition-colors hover:border-brand-primary">
+    <button
+      type="button"
+      onClick={() => onOpen(task)}
+      className="w-full rounded-md border border-surface-border bg-surface-card p-3 text-left transition-colors hover:border-brand-primary focus:border-brand-primary focus:outline-none focus:ring-1 focus:ring-brand-primary"
+    >
       <h3 className="text-sm font-medium leading-snug text-text-primary">{task.title}</h3>
       <div className="mt-2 flex items-center justify-between gap-2">
         <span className="text-xs text-text-muted">{task.assignee}</span>
@@ -138,11 +143,11 @@ function TaskCard({ task }) {
           {task.type}
         </span>
       </div>
-    </article>
+    </button>
   );
 }
 
-function Column({ stage, tasks }) {
+function Column({ stage, tasks, onOpen }) {
   const Icon = stage.icon;
   return (
     <section className="flex min-h-[24rem] flex-col rounded-lg bg-surface-card/40 p-3">
@@ -160,7 +165,7 @@ function Column({ stage, tasks }) {
       ) : (
         <div className="flex flex-col gap-2">
           {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} />
+            <TaskCard key={task.id} task={task} onOpen={onOpen} />
           ))}
         </div>
       )}
@@ -169,11 +174,27 @@ function Column({ stage, tasks }) {
 }
 
 export default function App() {
-  const [tasks] = useLocalStorage('swagtrack.tasks', SEED_TASKS);
+  const [tasks, setTasks] = useLocalStorage('swagtrack.tasks', SEED_TASKS);
 
-  // TODO M5 crud-modal:
-  //   const [editing, setEditing] = useState(null);
-  //
+  // M5 crud-modal: null = closed, 'new' = add mode, a Task = edit mode.
+  const [editing, setEditing] = useState(null);
+  const closeModal = useCallback(() => setEditing(null), []);
+
+  function saveTask(task) {
+    if (task.id) {
+      setTasks((all) => all.map((t) => (t.id === task.id ? task : t)));
+    } else {
+      const id = globalThis.crypto?.randomUUID?.() ?? String(Date.now());
+      setTasks((all) => [...all, { ...task, id, createdDate: isoDate(0) }]);
+    }
+    closeModal();
+  }
+
+  function deleteTask(id) {
+    setTasks((all) => all.filter((t) => t.id !== id));
+    closeModal();
+  }
+
   // TODO M11 project-deliverables:
   //   const [anchors, setAnchors] = useLocalStorage('swagtrack.anchors', [...]);
 
@@ -185,7 +206,14 @@ export default function App() {
           <h1 className="font-gothic text-[32px] leading-none text-brand-primary">SwagTrack</h1>
           <p className="text-xs text-text-muted">The most swag tracker from the hood.</p>
         </div>
-        {/* TODO M5 crud-modal: "+ Drop a task" button goes here. */}
+        <button
+          type="button"
+          onClick={() => setEditing('new')}
+          className="flex items-center gap-1.5 rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-surface-page hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 focus:ring-offset-surface-page"
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          Drop a task
+        </button>
       </header>
 
       {/* TODO M11 project-deliverables: render the Anchor Board (Presentation / Demo / Report / Documentation) above the board. */}
@@ -196,9 +224,21 @@ export default function App() {
             key={stage.id}
             stage={stage}
             tasks={tasks.filter((t) => t.status === stage.id)}
+            onOpen={setEditing}
           />
         ))}
       </main>
+
+      {editing && (
+        <TaskModal
+          task={editing === 'new' ? null : editing}
+          stages={STAGES}
+          team={TEAM}
+          onSave={saveTask}
+          onDelete={deleteTask}
+          onClose={closeModal}
+        />
+      )}
     </div>
   );
 }
