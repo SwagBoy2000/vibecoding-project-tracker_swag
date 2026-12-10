@@ -3,6 +3,7 @@ import { Crown, Disc3, Headphones, Mic, Plus } from 'lucide-react';
 import TaskModal from './TaskModal.jsx';
 import { TYPE_STYLES, TypeChip } from './taskTypes.jsx';
 import { Avatar, memberStyle } from './team.jsx';
+import { DUE_STYLES, DueBadge, DueLegend, dueState } from './dueDate.jsx';
 
 /**
  * Vibecoding Project Tracker — starter scaffold.
@@ -126,16 +127,17 @@ const SEED_TASKS = [
     type: 'feature',
     status: 'todo',
     assignee: 'Claude',
-    dueDate: isoDate(5),
+    dueDate: isoDate(-2), // overdue on purpose, so all four due tints show on first load
     createdDate: isoDate(0),
   },
 ];
 
-function TaskCard({ task, onOpen, onHandoff }) {
+function TaskCard({ task, today, onOpen, onHandoff }) {
   const typeStyle = TYPE_STYLES[task.type] ?? TYPE_STYLES.feature;
+  const due = dueState(task, today); // M8 due-tint
   return (
     <article
-      className={`rounded-md border border-l-[3px] border-surface-border ${typeStyle.stripe} bg-surface-card transition-colors hover:border-y-brand-accent hover:border-r-brand-accent focus-within:border-y-brand-accent focus-within:border-r-brand-accent`}
+      className={`rounded-md border border-l-[3px] border-surface-border ${typeStyle.stripe} bg-surface-card ${DUE_STYLES[due].card} transition-colors hover:border-y-brand-accent hover:border-r-brand-accent focus-within:border-y-brand-accent focus-within:border-r-brand-accent`}
     >
       <button
         type="button"
@@ -143,8 +145,15 @@ function TaskCard({ task, onOpen, onHandoff }) {
         className="block w-full px-3 pt-3 text-left focus:outline-none"
       >
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-sm font-medium leading-snug text-text-primary">{task.title}</h3>
+          <h3
+            className={`text-sm font-medium leading-snug ${due === 'neutral' ? 'text-text-muted' : 'text-text-primary'}`}
+          >
+            {task.title}
+          </h3>
           <TypeChip type={task.type} />
+        </div>
+        <div className="mt-2">
+          <DueBadge task={task} today={today} />
         </div>
       </button>
 
@@ -173,7 +182,7 @@ function TaskCard({ task, onOpen, onHandoff }) {
 /** M7 optional: what each teammate is currently driving (open tasks only). */
 function DrivingStrip({ tasks }) {
   return (
-    <section aria-label="Who's driving" className="mb-6 flex flex-wrap items-center gap-3">
+    <section aria-label="Who's driving" className="flex flex-wrap items-center gap-3">
       <span className="font-gothic text-lg leading-none text-text-muted">Who's Driving</span>
       {TEAM.map((name) => {
         const open = tasks.filter((t) => t.assignee === name && t.status !== 'done').length;
@@ -212,7 +221,7 @@ function Toast({ toast }) {
   );
 }
 
-function Column({ stage, tasks, onOpen, onHandoff }) {
+function Column({ stage, tasks, today, onOpen, onHandoff }) {
   const Icon = stage.icon;
   return (
     <section className="flex min-h-[24rem] flex-col rounded-lg bg-surface-card/40 p-3">
@@ -230,7 +239,7 @@ function Column({ stage, tasks, onOpen, onHandoff }) {
       ) : (
         <div className="flex flex-col gap-2">
           {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} onOpen={onOpen} onHandoff={onHandoff} />
+            <TaskCard key={task.id} task={task} today={today} onOpen={onOpen} onHandoff={onHandoff} />
           ))}
         </div>
       )}
@@ -244,6 +253,14 @@ export default function App() {
   // M5 crud-modal: null = closed, 'new' = add mode, a Task = edit mode.
   const [editing, setEditing] = useState(null);
   const closeModal = useCallback(() => setEditing(null), []);
+
+  // M8 due-tint: re-check "today" every minute so tints update on their own,
+  // even if the tracker stays open past midnight.
+  const [today, setToday] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setToday(new Date()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
 
   // M7 task-owner: toast acknowledges every reassignment.
   const [toast, setToast] = useState(null);
@@ -302,7 +319,10 @@ export default function App() {
 
       {/* TODO M11 project-deliverables: render the Anchor Board (Presentation / Demo / Report / Documentation) above the board. */}
 
-      <DrivingStrip tasks={tasks} />
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <DrivingStrip tasks={tasks} />
+        <DueLegend />
+      </div>
 
       <main className="grid grid-cols-4 gap-4">
         {STAGES.map((stage) => (
@@ -310,6 +330,7 @@ export default function App() {
             key={stage.id}
             stage={stage}
             tasks={tasks.filter((t) => t.status === stage.id)}
+            today={today}
             onOpen={setEditing}
             onHandoff={handoff}
           />

@@ -25,7 +25,7 @@ export default {
         due: {
           safe: '#94A3B8',    // chill slate
           warning: '#F97316', // orange (kept apart from the gold feature color)
-          overdue: '#DC2626', // red
+          overdue: '#EF4444', // alarm red (brighter than the blood-red bug color)
           neutral: '#52525B', // zinc (done)
         },
         // Legacy aliases kept so existing starter code keeps working

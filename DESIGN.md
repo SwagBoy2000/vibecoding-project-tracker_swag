@@ -56,10 +56,12 @@ Color is never the only signal: the icon and the text label always come along.
 
 | Token | Hex | When used |
 |---|---|---|
-| `due-safe` | `#94A3B8` (chill slate) | More than 2 days out |
-| `due-warning` | `#F97316` (orange) | Less than 24 hours (orange, not amber, so it never reads as the gold feature color) |
-| `due-overdue` | `#DC2626` (red) + Lucide `Flame` icon | Past due |
-| `due-neutral` | `#52525B` (zinc) | Done (overrides date) |
+| `due-safe` | `#94A3B8` (chill slate) | 2+ days out: calm slate badge, no card tint |
+| `due-warning` | `#F97316` (orange) | Due today or tomorrow: faint orange card tint + orange border + `Clock` badge (orange, not amber, so it never reads as the gold feature color) |
+| `due-overdue` | `#EF4444` (alarm red) | Past due: red card tint + red border + red glow + Lucide `Flame` badge ("2 days overdue"); brighter than the blood-red bug color so the two never get confused |
+| `due-neutral` | `#52525B` (zinc) | Done (overrides date): zinc border, muted title, `Check` badge |
+
+The left feature/bug stripe is never overridden by a due tint. A small legend in the header explains the four colors.
 
 Contrast check: bone on blacktop ≈ 17:1, gold on blacktop ≈ 9:1, smoke on velvet ≈ 5:1. All pass WCAG AA for their sizes.
 
