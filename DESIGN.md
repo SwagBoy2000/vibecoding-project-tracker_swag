@@ -35,7 +35,7 @@ These are the colors the build milestones will reference. They are already in `t
 | Token | Hex | Where it shows up |
 |---|---|---|
 | `brand-primary` | `#D4AF37` (chain gold) | Header wordmark, "+" button fill, focus rings, column-header underline |
-| `brand-accent` | `#7DD3FC` (ice) | Highlights, hover states, links, "Copy Context" button outline |
+| `brand-accent` | `#E8B4A2` (rose gold) | Highlights, hover states, links, "Copy Context" button outline |
 | `surface-page` | `#0B0B0C` (blacktop) | Page background |
 | `surface-card` | `#16161A` (velvet) | Card, modal and Anchor Board background |
 | `text-primary` | `#F2EFE9` (bone) | Body text, card titles |
@@ -59,9 +59,9 @@ Color is never the only signal: the icon and the text label always come along.
 | `due-safe` | `#94A3B8` (chill slate) | Due tomorrow or later: calm slate badge, no card tint |
 | `due-warning` | `#F97316` (orange) | Due today (under 24 h): faint orange card tint + orange border + `Clock` badge (orange, not amber, so it never reads as the gold feature color) |
 | `due-overdue` | `#EF4444` (alarm red) | Past due: red card tint + red border + red glow + Lucide `Flame` badge ("2 days overdue"); brighter than the blood-red bug color so the two never get confused |
-| `due-neutral` | `#52525B` (zinc) | Done (overrides date): zinc border, muted title, `Check` badge |
+| `due-neutral` | `#D8A7B1` (light dusty rose) | Done (overrides date): rose border, muted title, `Check` badge |
 
-The card's 3px left stripe shows this urgency (its priority): slate, orange, red or zinc, and a task with no due date gets a plain border. Feature/bug is shown only by the type badge. A small legend in the header explains the four colors.
+Only urgent cards get a thick 3px left stripe: orange when due today, red when overdue. Calm (due later), done and undated cards keep a plain 1px border (done cards in light dusty rose). Feature/bug is shown only by the type badge. A small legend in the header explains the four colors.
 
 Contrast check: bone on blacktop ≈ 17:1, gold on blacktop ≈ 9:1, smoke on velvet ≈ 5:1. All pass WCAG AA for their sizes.
 
@@ -89,8 +89,8 @@ Blackletter is only for the wordmark, column headers, the Anchor Board title and
 
 One short sentence per element. The modal and the anchor board should both feel like they came from this doc, whichever AI teammate generated them.
 
-- **Cards:** Flat velvet (`surface-card`) with a 1px `#26262C` border and a 3px left stripe in the urgency (due-state) color; on hover the border turns ice (the stripe stays). No shadows.
-- **Buttons:** Primary buttons are solid gold with black text, rounded-md and generous padding; secondary buttons are ghost buttons with an ice outline. No gradients.
+- **Cards:** Flat velvet (`surface-card`) with a 1px `#26262C` border; due-today and overdue cards add a 3px left stripe in their urgency color. On hover the border turns rose gold (an urgent stripe stays). No shadows.
+- **Buttons:** Primary buttons are solid gold with black text, rounded-md and generous padding, turning rose gold on hover; secondary buttons are ghost buttons with a rose-gold outline. No gradients.
 - **Modal:** Centered, max-w-md, velvet panel with a thin gold top border and a blackletter title, over a black backdrop at 70% opacity.
 - **Empty states:** Dashed `#26262C` border, muted text, a faded Lucide `Disc3` (record) icon; confident, never sad.
 - **Drag affordance (if used):** None. Status changes through a dropdown on the card, which keeps the board clean.
@@ -128,7 +128,7 @@ To keep design tight, the following are explicitly not part of `design-done`:
 
 - A dark mode toggle. Pick one mode and ship it: **The Block is dark only.**
 - Multiple themes. One brand, applied consistently.
-- Animations beyond a 200 ms fade on toast notifications and on the header Spotify player revealing over its cover, plus the slow spinning gold record while music plays (still and gray when paused; respects reduced-motion). No gold shimmer, no bouncing chains.
+- Animations beyond a 200 ms fade on toast notifications and on the header Spotify player revealing over its cover (and blurring 200ms behind the switch-playlist box), plus the slow spinning gold record while music plays (still and gray when paused; respects reduced-motion). No gold shimmer, no bouncing chains.
 - A custom icon set. Use [Lucide icons](https://lucide.dev) via Tailwind classes if you need any.
 - Photos or illustrations beyond the one graffiti wall: the background is a single inverted graffiti image at ~6% opacity (`public/graffiti-bg.jpg`, `body::before` in `src/index.css`). It must stay a faint ghost behind the board, never compete with the cards.
 

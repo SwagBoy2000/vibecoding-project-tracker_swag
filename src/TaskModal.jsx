@@ -18,7 +18,7 @@ import CopyContextButton from './CopyContextButton.jsx';
 
 const FIELD =
   'w-full rounded-md border border-surface-border bg-surface-page px-3 py-2 text-sm text-text-primary ' +
-  'placeholder:text-text-muted focus:border-brand-primary focus:outline-none focus:ring-1 focus:ring-brand-primary';
+  'placeholder:text-text-muted focus:border-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-accent';
 const LABEL = 'mb-1 block text-xs font-medium text-text-muted';
 
 export default function TaskModal({ task, stages, team, onSave, onDelete, onClose, onCopied }) {
@@ -89,7 +89,7 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
             type="button"
             onClick={onClose}
             aria-label={COPY.modal.close}
-            className="rounded-md p-1 text-text-muted hover:text-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-primary"
+            className="rounded-md p-1 text-text-muted hover:text-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-accent"
           >
             <X className="h-5 w-5" />
           </button>
@@ -237,7 +237,7 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="px-2 py-1.5 text-xs text-text-muted hover:text-text-primary"
+                  className="px-2 py-1.5 text-xs text-text-muted hover:text-brand-accent"
                 >
                   {COPY.modal.deleteKeep}
                 </button>
@@ -265,7 +265,7 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
               <button
                 type="submit"
                 disabled={!canSave}
-                className="rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-surface-page hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-surface-page hover:bg-brand-accent disabled:hover:bg-brand-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {COPY.modal.save}
               </button>

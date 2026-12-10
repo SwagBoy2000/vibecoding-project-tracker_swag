@@ -183,7 +183,7 @@ export default function SoundSystem() {
         type="button"
         aria-label={COPY.spotify.showPlayer(cover?.title)}
         title={cover?.title || COPY.spotify.label}
-        className="block h-9 w-9 overflow-hidden rounded-md border border-surface-border bg-surface-card focus:outline-none focus:ring-2 focus:ring-brand-primary"
+        className="block h-9 w-9 overflow-hidden rounded-md border border-surface-border bg-surface-card focus:outline-none focus:ring-2 focus:ring-brand-accent"
       >
         {cover?.image ? (
           <img src={cover.image} alt="" className="h-full w-full object-cover" />
@@ -207,12 +207,12 @@ export default function SoundSystem() {
             width="100%"
             height="352"
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            className="block min-w-0 flex-1 rounded-xl border-0 shadow-2xl"
+            className={`block min-w-0 flex-1 rounded-xl border-0 shadow-2xl transition-[filter] duration-200 ease-out ${editing ? 'blur-sm' : ''}`}
           />
         ) : (
           <div
             ref={hostRef}
-            className="h-[352px] min-w-0 flex-1 overflow-hidden rounded-xl shadow-2xl [&_iframe]:block [&_iframe]:border-0"
+            className={`h-[352px] min-w-0 flex-1 overflow-hidden rounded-xl shadow-2xl transition-[filter] duration-200 ease-out [&_iframe]:block [&_iframe]:border-0 ${editing ? 'blur-sm' : ''}`}
           />
         )}
 
@@ -224,16 +224,18 @@ export default function SoundSystem() {
           aria-expanded={editing}
           aria-label={COPY.spotify.swap}
           title={COPY.spotify.swap}
-          className="shrink-0 rounded-md border border-surface-border bg-surface-card p-1.5 text-text-muted shadow-lg hover:border-brand-accent hover:text-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-accent"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-surface-border bg-surface-card text-text-muted shadow-lg hover:border-brand-accent hover:text-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-accent"
         >
-          <Link2 className="h-4 w-4" aria-hidden="true" />
+          <Link2 className="h-5 w-5" aria-hidden="true" />
         </button>
 
+        {/* Switch box opens on top of the player, inset from its top-right corner
+            (the player's right edge is 36px button + 8px gap = 44px in). */}
         {editing && (
           <form
             onSubmit={submit}
             onKeyDown={(e) => e.key === 'Escape' && cancel()}
-            className="absolute right-0 top-full z-40 mt-2 w-80 rounded-md border border-surface-border border-t-2 border-t-brand-primary bg-surface-card p-3 shadow-2xl"
+            className="absolute right-[56px] top-3 z-40 w-80 rounded-md border border-surface-border border-t-2 border-t-brand-primary bg-surface-card p-3 shadow-2xl"
           >
             {/* Recommended playlists: one click plays them */}
             <p id="playlist-presets" className="mb-1.5 text-xs font-medium text-text-muted">
@@ -277,7 +279,7 @@ export default function SoundSystem() {
               placeholder={COPY.spotify.placeholder}
               aria-invalid={invalid}
               aria-describedby={invalid ? 'playlist-link-error' : undefined}
-              className="w-full rounded border border-surface-border bg-surface-page px-2 py-1.5 font-mono text-[11px] text-text-primary placeholder:text-text-muted focus:border-brand-primary focus:outline-none focus:ring-1 focus:ring-brand-primary"
+              className="w-full rounded border border-surface-border bg-surface-page px-2 py-1.5 font-mono text-[11px] text-text-primary placeholder:text-text-muted focus:border-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-accent"
             />
             {invalid && (
               <p id="playlist-link-error" className="mt-1 text-[11px] text-due-overdue">
@@ -304,7 +306,7 @@ export default function SoundSystem() {
               </button>
               <button
                 type="submit"
-                className="rounded bg-brand-primary px-2.5 py-1 text-xs font-semibold text-surface-page hover:brightness-110"
+                className="rounded bg-brand-primary px-2.5 py-1 text-xs font-semibold text-surface-page hover:bg-brand-accent"
               >
                 {COPY.spotify.save}
               </button>

@@ -261,7 +261,7 @@ function TaskCard({ task, today, onOpen, onHandoff, onCopied }) {
   const due = dueState(task, today); // M8 due-tint
   return (
     <article
-      className={`rounded-md border border-l-[3px] border-surface-border ${DUE_STYLES[due].stripe} bg-surface-card ${DUE_STYLES[due].card} transition-colors hover:border-y-brand-accent hover:border-r-brand-accent focus-within:border-y-brand-accent focus-within:border-r-brand-accent`}
+      className={`rounded-md border border-surface-border ${DUE_STYLES[due].stripe} bg-surface-card ${DUE_STYLES[due].card} transition-colors hover:border-y-brand-accent hover:border-r-brand-accent focus-within:border-y-brand-accent focus-within:border-r-brand-accent`}
     >
       <button
         type="button"
@@ -470,7 +470,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setEditing('new')}
-            className="flex items-center gap-1.5 rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-surface-page hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 focus:ring-offset-surface-page"
+            className="flex items-center gap-1.5 rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-surface-page hover:bg-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 focus:ring-offset-surface-page"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             {COPY.modal.newButton}

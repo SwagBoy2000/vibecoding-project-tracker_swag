@@ -4,7 +4,7 @@ import { COPY } from './copy.js';
 
 /**
  * M10 copy-context: copies the task as a Markdown briefing.
- * Ice ghost button (DESIGN.md §2: brand-accent outlines the Copy Context button).
+ * Rose-gold ghost button (DESIGN.md §2: brand-accent outlines the Copy Context button).
  * `onCopied(ok)` lets the app show the toast.
  */
 export default function CopyContextButton({ task, stages, onCopied, size = 'sm' }) {

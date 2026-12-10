@@ -65,7 +65,7 @@ function AnchorCard({ anchor, onChange }) {
           placeholder={COPY.anchors.placeholder}
           value={anchor.url ?? ''}
           onChange={(e) => onChange(anchor.id, e.target.value)}
-          className="min-w-0 flex-1 rounded border border-surface-border bg-surface-page px-2 py-1 font-mono text-[11px] text-text-primary placeholder:text-text-muted focus:border-brand-primary focus:outline-none focus:ring-1 focus:ring-brand-primary"
+          className="min-w-0 flex-1 rounded border border-surface-border bg-surface-page px-2 py-1 font-mono text-[11px] text-text-primary placeholder:text-text-muted focus:border-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-accent"
         />
         {isLink(anchor.url) && (
           <a

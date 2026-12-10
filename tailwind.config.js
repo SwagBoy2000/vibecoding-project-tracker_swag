@@ -7,7 +7,7 @@ export default {
         // The Block design tokens: see DESIGN.md §2
         brand: {
           primary: '#D4AF37', // chain gold
-          accent: '#7DD3FC',  // ice
+          accent: '#E8B4A2',  // rose gold
         },
         surface: {
           page: '#0B0B0C',   // blacktop
@@ -26,7 +26,7 @@ export default {
           safe: '#94A3B8',    // chill slate
           warning: '#F97316', // orange (kept apart from the gold feature color)
           overdue: '#EF4444', // alarm red (brighter than the blood-red bug color)
-          neutral: '#52525B', // zinc (done)
+          neutral: '#D8A7B1', // light dusty rose (done)
         },
         // Legacy aliases kept so existing starter code keeps working
         feature: '#E6B422',

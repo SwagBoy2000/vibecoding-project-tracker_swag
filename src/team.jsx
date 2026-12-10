@@ -1,6 +1,6 @@
 /**
  * M7 task-owner: how each teammate looks.
- * The human is gold, the AI teammates are ice/platinum, so you can tell at a
+ * The human is gold, the AI teammates are rose gold/platinum, so you can tell at a
  * glance whether a task sits with you or with an AI.
  * Names must match the TEAM constant in App.jsx (PRD §8).
  */

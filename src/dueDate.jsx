@@ -29,14 +29,15 @@ export function dueState(task, today) {
 }
 
 /**
- * Card + badge classes per state. `stripe` is the card's 3px left border:
- * it shows urgency (priority), so the most pressing cards stand out first.
+ * Card + badge classes per state. `stripe` is the card's left border: a thick
+ * 3px stripe only for urgent (due today) and overdue cards, so they stand out;
+ * calm and done cards keep a plain 1px border that turns rose gold on hover.
  */
 export const DUE_STYLES = {
   safe: {
     label: COPY.due.states.safe,
     icon: CalendarClock,
-    stripe: 'border-l-due-safe',
+    stripe: 'border-l-surface-border hover:border-l-brand-accent focus-within:border-l-brand-accent',
     card: '',
     badge: 'border-due-safe/40 text-due-safe',
     dot: 'bg-due-safe',
@@ -44,7 +45,7 @@ export const DUE_STYLES = {
   warning: {
     label: COPY.due.states.warning,
     icon: Clock,
-    stripe: 'border-l-due-warning',
+    stripe: 'border-l-[3px] border-l-due-warning',
     card: 'bg-[linear-gradient(rgba(249,115,22,0.07),rgba(249,115,22,0.07))] border-y-due-warning/60 border-r-due-warning/60',
     badge: 'border-due-warning bg-due-warning/10 text-due-warning',
     dot: 'bg-due-warning',
@@ -52,7 +53,7 @@ export const DUE_STYLES = {
   overdue: {
     label: COPY.due.states.overdue,
     icon: Flame,
-    stripe: 'border-l-due-overdue',
+    stripe: 'border-l-[3px] border-l-due-overdue',
     card: 'bg-[linear-gradient(rgba(239,68,68,0.12),rgba(239,68,68,0.12))] border-y-due-overdue border-r-due-overdue shadow-[0_0_14px_rgba(239,68,68,0.45)]',
     badge: 'border-due-overdue bg-due-overdue/15 text-due-overdue font-semibold',
     dot: 'bg-due-overdue',
@@ -60,12 +61,12 @@ export const DUE_STYLES = {
   neutral: {
     label: COPY.due.states.neutral,
     icon: Check,
-    stripe: 'border-l-due-neutral',
+    stripe: 'border-l-due-neutral hover:border-l-brand-accent focus-within:border-l-brand-accent',
     card: 'border-y-due-neutral border-r-due-neutral',
     badge: 'border-due-neutral text-text-muted',
     dot: 'bg-due-neutral',
   },
-  none: { label: '', icon: null, stripe: 'border-l-surface-border', card: '', badge: '', dot: '' },
+  none: { label: '', icon: null, stripe: 'border-l-surface-border hover:border-l-brand-accent focus-within:border-l-brand-accent', card: '', badge: '', dot: '' },
 };
 
 // e.g. "Chillin' · in 5 days", "Chillin' · tomorrow", "Clock's tickin' · today", "You late, fam · 2 days", "Handled"
