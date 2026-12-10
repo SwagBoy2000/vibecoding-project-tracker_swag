@@ -59,9 +59,9 @@ Color is never the only signal: the icon and the text label always come along.
 | `due-safe` | `#94A3B8` (chill slate) | Due tomorrow or later: calm slate badge, no card tint |
 | `due-warning` | `#F97316` (orange) | Due today (under 24 h): faint orange card tint + orange border + `Clock` badge (orange, not amber, so it never reads as the gold feature color) |
 | `due-overdue` | `#EF4444` (alarm red) | Past due: red card tint + red border + red glow + Lucide `Flame` badge ("2 days overdue"); brighter than the blood-red bug color so the two never get confused |
-| `due-neutral` | `#D8A7B1` (light dusty rose) | Done (overrides date): rose border, muted title, `Check` badge |
+| `due-neutral` | `#52525B` (zinc) | Done (overrides date): zinc border, muted title, `Check` badge |
 
-Only urgent cards get a thick 3px left stripe: orange when due today, red when overdue. Calm (due later), done and undated cards keep a plain 1px border (done cards in light dusty rose). Feature/bug is shown only by the type badge. A small legend in the header explains the four colors.
+Only urgent cards get a thick 3px left stripe: orange when due today, red when overdue. Calm (due later), done and undated cards keep a plain 1px border (done cards in zinc). Feature/bug is shown only by the type badge. A small legend in the header explains the four colors.
 
 Contrast check: bone on blacktop ≈ 17:1, gold on blacktop ≈ 9:1, smoke on velvet ≈ 5:1. All pass WCAG AA for their sizes.
 
