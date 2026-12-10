@@ -47,8 +47,8 @@ Supporting (non-token) values: card borders use `#26262C`; on gold fills, text i
 
 | Token | Hex | When used |
 |---|---|---|
-| `type-feature` | `#22C55E` (money green) | Cards tagged `feature` (left accent stripe + Lucide `Sparkles` icon) |
-| `type-bug` | `#F43F5E` (siren red) | Cards tagged `bug` (left accent stripe + Lucide `Bug` icon) |
+| `type-feature` | `#E6B422` (24k gold) | Cards tagged `feature`: left stripe + solid gold badge with black text and Lucide `Sparkles` icon |
+| `type-bug` | `#D0151F` (blood red) | Cards tagged `bug`: left stripe + solid blood-red badge with bone text and Lucide `Bug` icon |
 
 Color is never the only signal: the icon and the text label always come along.
 
@@ -57,7 +57,7 @@ Color is never the only signal: the icon and the text label always come along.
 | Token | Hex | When used |
 |---|---|---|
 | `due-safe` | `#94A3B8` (chill slate) | More than 2 days out |
-| `due-warning` | `#F59E0B` (amber) | Less than 24 hours |
+| `due-warning` | `#F97316` (orange) | Less than 24 hours (orange, not amber, so it never reads as the gold feature color) |
 | `due-overdue` | `#DC2626` (red) + Lucide `Flame` icon | Past due |
 | `due-neutral` | `#52525B` (zinc) | Done (overrides date) |
 
@@ -87,7 +87,7 @@ Blackletter is only for the wordmark, column headers, the Anchor Board title and
 
 One short sentence per element. The modal and the anchor board should both feel like they came from this doc, whichever AI teammate generated them.
 
-- **Cards:** Flat velvet (`surface-card`) with a 1px `#26262C` border and a 3px left stripe in the task-type color; on hover the border turns gold. No shadows.
+- **Cards:** Flat velvet (`surface-card`) with a 1px `#26262C` border and a 3px left stripe in the task-type color; on hover the border turns ice (the stripe stays). No shadows.
 - **Buttons:** Primary buttons are solid gold with black text, rounded-md and generous padding; secondary buttons are ghost buttons with an ice outline. No gradients.
 - **Modal:** Centered, max-w-md, velvet panel with a thin gold top border and a blackletter title, over a black backdrop at 70% opacity.
 - **Empty states:** Dashed `#26262C` border, muted text, a faded Lucide `Disc3` (record) icon; confident, never sad.

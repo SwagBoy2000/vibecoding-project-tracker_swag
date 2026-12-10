@@ -19,18 +19,18 @@ export default {
           muted: '#8A8A93',   // smoke
         },
         type: {
-          feature: '#22C55E', // money green
-          bug: '#F43F5E',     // siren red
+          feature: '#E6B422', // 24k gold
+          bug: '#D0151F',     // blood red
         },
         due: {
           safe: '#94A3B8',    // chill slate
-          warning: '#F59E0B', // amber
+          warning: '#F97316', // orange (kept apart from the gold feature color)
           overdue: '#DC2626', // red
           neutral: '#52525B', // zinc (done)
         },
         // Legacy aliases kept so existing starter code keeps working
-        feature: '#22C55E',
-        bug: '#F43F5E',
+        feature: '#E6B422',
+        bug: '#D0151F',
       },
       fontFamily: {
         gothic: ['"UnifrakturMaguntia"', 'serif'],

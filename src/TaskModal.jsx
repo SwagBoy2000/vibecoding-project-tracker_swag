@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Trash2, X } from 'lucide-react';
+import { TYPE_STYLES, TypeChip } from './taskTypes.jsx';
 
 /**
  * Add / edit modal for a single task (M5 crud-modal).
@@ -66,9 +67,12 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
         className="w-full max-w-md rounded-lg border border-surface-border border-t-2 border-t-brand-primary bg-surface-card p-6 shadow-2xl"
       >
         <header className="mb-5 flex items-center justify-between">
-          <h2 id="task-modal-title" className="font-gothic text-[26px] leading-none text-brand-primary">
-            {isEdit ? 'Edit Task' : 'New Task'}
-          </h2>
+          <div className="flex items-center gap-3">
+            <h2 id="task-modal-title" className="font-gothic text-[26px] leading-none text-brand-primary">
+              {isEdit ? 'Edit Task' : 'New Task'}
+            </h2>
+            <TypeChip type={form.type} />
+          </div>
           <button
             type="button"
             onClick={onClose}
@@ -107,9 +111,15 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor="task-type" className={LABEL}>Type</label>
-              <select id="task-type" className={FIELD} value={form.type} onChange={set('type')}>
-                <option value="feature">Feature</option>
-                <option value="bug">Bug</option>
+              <select
+                id="task-type"
+                className={`${FIELD} border-l-[3px] ${TYPE_STYLES[form.type].stripe}`}
+                value={form.type}
+                onChange={set('type')}
+              >
+                {Object.entries(TYPE_STYLES).map(([value, s]) => (
+                  <option key={value} value={value}>{s.label}</option>
+                ))}
               </select>
             </div>
             <div>

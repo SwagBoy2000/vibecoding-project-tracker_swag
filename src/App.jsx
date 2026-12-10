@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Crown, Disc3, Headphones, Mic, Plus } from 'lucide-react';
 import TaskModal from './TaskModal.jsx';
+import { TYPE_STYLES, TypeChip } from './taskTypes.jsx';
 
 /**
  * Vibecoding Project Tracker — starter scaffold.
@@ -130,19 +131,18 @@ const SEED_TASKS = [
 ];
 
 function TaskCard({ task, onOpen }) {
+  const typeStyle = TYPE_STYLES[task.type] ?? TYPE_STYLES.feature;
   return (
     <button
       type="button"
       onClick={() => onOpen(task)}
-      className="w-full rounded-md border border-surface-border bg-surface-card p-3 text-left transition-colors hover:border-brand-primary focus:border-brand-primary focus:outline-none focus:ring-1 focus:ring-brand-primary"
+      className={`w-full rounded-md border border-l-[3px] border-surface-border ${typeStyle.stripe} bg-surface-card p-3 text-left transition-colors hover:border-y-brand-accent hover:border-r-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-accent`}
     >
-      <h3 className="text-sm font-medium leading-snug text-text-primary">{task.title}</h3>
-      <div className="mt-2 flex items-center justify-between gap-2">
-        <span className="text-xs text-text-muted">{task.assignee}</span>
-        <span className="font-mono text-[11px] uppercase tracking-wide text-text-muted">
-          {task.type}
-        </span>
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="text-sm font-medium leading-snug text-text-primary">{task.title}</h3>
+        <TypeChip type={task.type} />
       </div>
+      <div className="mt-2 text-xs text-text-muted">{task.assignee}</div>
     </button>
   );
 }
