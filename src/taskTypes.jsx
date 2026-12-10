@@ -1,4 +1,5 @@
 import { Bug, Sparkles } from 'lucide-react';
+import { COPY } from './copy.js';
 
 /**
  * M6 tag-style: one source of truth for how each task type looks.
@@ -7,14 +8,16 @@ import { Bug, Sparkles } from 'lucide-react';
  */
 export const TYPE_STYLES = {
   feature: {
-    label: 'Feature',
+    label: COPY.types.feature.label,
+    tooltip: COPY.types.feature.tooltip,
     icon: Sparkles,
     stripe: 'border-l-type-feature',
     text: 'text-type-feature',
     chip: 'border-type-feature bg-type-feature text-surface-page',
   },
   bug: {
-    label: 'Bug',
+    label: COPY.types.bug.label,
+    tooltip: COPY.types.bug.tooltip,
     icon: Bug,
     stripe: 'border-l-type-bug',
     text: 'text-type-bug',
@@ -28,6 +31,7 @@ export function TypeChip({ type }) {
   const Icon = style.icon;
   return (
     <span
+      title={style.tooltip}
       className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide ${style.chip}`}
     >
       <Icon className="h-3 w-3" aria-hidden="true" />

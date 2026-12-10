@@ -1,4 +1,10 @@
-# Vibecoding Project Tracker — Hackathon Starter
+# The Block
+
+*Every task got a corner.* A dark, street-crew Kanban for tracking vibecoding tasks and the prompts behind them. Live: https://vibecoding-project-tracker-swag.vercel.app
+
+---
+
+## Hackathon starter notes
 
 You're forking this repo as the starting point for the **UXDM Hackathon 2026**. The goal of the hackathon is to ship a Vibecoding Project Tracker in ~3 hours: a Kanban-style tool that tracks your vibecoding tasks and stores the prompts that produced them.
 

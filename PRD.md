@@ -1,4 +1,6 @@
-# Vibecoding Project Tracker — PRD
+# The Block — PRD
+
+*Every task got a corner.* A Vibecoding Project Tracker, built for the UXDM Hackathon 2026.
 
 **Status:** Reviewed and filled in by Massimo (`SwagBoy2000`) · ready to tag `prd-done`.
 
@@ -140,8 +142,8 @@ Keep the Context field of each real task up to date as you work. By the end of t
 
 ## 11. Project identity
 
-- **Tracker name:** SwagTrack
-- **Tagline (one sentence):** The most swag tracker from the hood.
+- **Tracker name:** The Block
+- **Tagline (one sentence):** Every task got a corner.
 - **Tracker URL after deploy:** https://vibecoding-project-tracker-swag.vercel.app
 
 ## 12. Out of scope (do not build)

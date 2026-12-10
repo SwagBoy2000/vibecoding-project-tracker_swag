@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Trash2, X } from 'lucide-react';
 import { TYPE_STYLES, TypeChip } from './taskTypes.jsx';
 import { AI_TOOLS, CONTEXT_TEMPLATE, timeAgo } from './context.js';
+import { COPY } from './copy.js';
 import CopyContextButton from './CopyContextButton.jsx';
 
 /**
@@ -80,14 +81,14 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
         <header className="mb-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <h2 id="task-modal-title" className="font-gothic text-[26px] leading-none text-brand-primary">
-              {isEdit ? 'Edit Task' : 'New Task'}
+              {isEdit ? COPY.modal.titleEdit : COPY.modal.titleCreate}
             </h2>
             <TypeChip type={form.type} />
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={COPY.modal.close}
             className="rounded-md p-1 text-text-muted hover:text-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-primary"
           >
             <X className="h-5 w-5" />
@@ -96,32 +97,32 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
 
         <div className="space-y-4">
           <div>
-            <label htmlFor="task-title" className={LABEL}>Title</label>
+            <label htmlFor="task-title" className={LABEL}>{COPY.modal.fields.title}</label>
             <input
               id="task-title"
               ref={titleRef}
               className={FIELD}
               value={form.title}
               onChange={set('title')}
-              placeholder="What needs doing?"
+              placeholder={COPY.modal.fields.titlePlaceholder}
               required
             />
           </div>
 
           <div>
-            <label htmlFor="task-description" className={LABEL}>Description</label>
+            <label htmlFor="task-description" className={LABEL}>{COPY.modal.fields.description}</label>
             <textarea
               id="task-description"
               className={`${FIELD} min-h-[80px] resize-y`}
               value={form.description}
               onChange={set('description')}
-              placeholder="A line or two of detail."
+              placeholder={COPY.modal.fields.descriptionPlaceholder}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="task-type" className={LABEL}>Type</label>
+              <label htmlFor="task-type" className={LABEL}>{COPY.modal.fields.type}</label>
               <select
                 id="task-type"
                 className={`${FIELD} border-l-[3px] ${TYPE_STYLES[form.type].stripe}`}
@@ -134,7 +135,7 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
               </select>
             </div>
             <div>
-              <label htmlFor="task-status" className={LABEL}>Status</label>
+              <label htmlFor="task-status" className={LABEL}>{COPY.modal.fields.status}</label>
               <select id="task-status" className={FIELD} value={form.status} onChange={set('status')}>
                 {stages.map((s) => (
                   <option key={s.id} value={s.id}>{s.label}</option>
@@ -142,7 +143,7 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
               </select>
             </div>
             <div>
-              <label htmlFor="task-assignee" className={LABEL}>Assignee</label>
+              <label htmlFor="task-assignee" className={LABEL}>{COPY.modal.fields.assignee}</label>
               <select id="task-assignee" className={FIELD} value={form.assignee} onChange={set('assignee')}>
                 {team.map((name) => (
                   <option key={name} value={name}>{name}</option>
@@ -150,7 +151,7 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
               </select>
             </div>
             <div>
-              <label htmlFor="task-due" className={LABEL}>Due date</label>
+              <label htmlFor="task-due" className={LABEL}>{COPY.modal.fields.dueDate}</label>
               <input
                 id="task-due"
                 type="date"
@@ -162,14 +163,14 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
           </div>
 
           {isEdit && (
-            <p className="font-mono text-[11px] text-text-muted">Created {task.createdDate}</p>
+            <p className="font-mono text-[11px] text-text-muted">{COPY.modal.created(task.createdDate)}</p>
           )}
 
           {/* M9 task-context: curated briefing for the next AI teammate (or future you) */}
           <section className="border-t border-surface-border pt-4">
             <div className="mb-1 flex items-baseline justify-between gap-2">
               <label htmlFor="task-context" className="font-gothic text-xl leading-none text-brand-primary">
-                Context
+                {COPY.context.label}
               </label>
               <CopyContextButton
                 // copies what's in the form right now, including unsaved edits
@@ -180,10 +181,12 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
               />
             </div>
             <p className="mb-1 font-mono text-[11px] text-text-muted" aria-live="polite">
-              {form.contextUpdatedAt ? `last updated ${timeAgo(form.contextUpdatedAt)}` : 'not edited yet'}
+              {form.contextUpdatedAt
+                ? COPY.context.lastTouched(timeAgo(form.contextUpdatedAt))
+                : COPY.context.neverTouched}
             </p>
             <p className="mb-2 text-xs text-text-muted">
-              Markdown briefing: what the next AI (or future you) needs to pick this up.
+              {COPY.context.hint}
             </p>
             <textarea
               id="task-context"
@@ -198,19 +201,19 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
                 onClick={() => setContext(CONTEXT_TEMPLATE)}
                 className="mt-1 text-xs text-brand-accent hover:underline"
               >
-                Insert template
+                {COPY.context.insertTemplate}
               </button>
             )}
 
             <div className="mt-3 w-1/2">
-              <label htmlFor="task-context-tool" className={LABEL}>AI tool (optional)</label>
+              <label htmlFor="task-context-tool" className={LABEL}>{COPY.context.toolLabel}</label>
               <select
                 id="task-context-tool"
                 className={FIELD}
                 value={form.contextTool}
                 onChange={set('contextTool')}
               >
-                <option value="">None</option>
+                <option value="">{COPY.context.toolNone}</option>
                 {AI_TOOLS.map((tool) => (
                   <option key={tool} value={tool}>{tool}</option>
                 ))}
@@ -223,20 +226,20 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
           {isEdit &&
             (confirmDelete ? (
               <div className="flex items-center gap-2">
-                <span className="text-xs text-due-overdue">Scrap this task for good? No takebacks.</span>
+                <span className="text-xs text-due-overdue">{COPY.modal.deleteConfirm}</span>
                 <button
                   type="button"
                   onClick={() => onDelete(task.id)}
                   className="rounded-md bg-due-overdue px-3 py-1.5 text-xs font-semibold text-text-primary hover:brightness-110"
                 >
-                  Delete
+                  {COPY.modal.delete}
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
                   className="px-2 py-1.5 text-xs text-text-muted hover:text-text-primary"
                 >
-                  Keep
+                  {COPY.modal.deleteKeep}
                 </button>
               </div>
             ) : (
@@ -246,7 +249,7 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
                 className="flex items-center gap-1 rounded-md px-2 py-1.5 text-xs text-text-muted hover:text-due-overdue"
               >
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
-                Delete
+                {COPY.modal.delete}
               </button>
             ))}
 
@@ -257,14 +260,14 @@ export default function TaskModal({ task, stages, team, onSave, onDelete, onClos
                 onClick={onClose}
                 className="rounded-md border border-brand-accent/60 px-4 py-2 text-sm text-brand-accent hover:bg-brand-accent/10"
               >
-                Cancel
+                {COPY.modal.cancel}
               </button>
               <button
                 type="submit"
                 disabled={!canSave}
                 className="rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-surface-page hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {isEdit ? 'Save' : 'Drop it'}
+                {COPY.modal.save}
               </button>
             </div>
           )}

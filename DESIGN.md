@@ -1,4 +1,4 @@
-# SwagTrack — Design
+# The Block — Design
 
 **Status:** Filled in by Massimo (`SwagBoy2000`) · colors and fonts are in `tailwind.config.js` · ready to tag `design-done`.
 
@@ -10,7 +10,7 @@
 
 ## 1. Mood / vibe
 
-Dark, clean and confident: a quiet black board where the swag lives in the details (gold-chain accents, Old English blackletter titles, hip-hop iconography), never in clutter.
+Dark and clean on the surface, loud and a little cocky in the copy: a board that hypes you up while it keeps you honest. The swag lives in the details (gold-chain accents, Old English blackletter titles, hip-hop iconography, street-crew microcopy), never in clutter.
 
 **Design rule of thumb:** 90% clean dark UI, 10% hood flavor. The flavor goes in headings, icons, accents and microcopy; the layout, spacing and body text stay calm and readable.
 
@@ -47,8 +47,8 @@ Supporting (non-token) values: card borders use `#26262C`; on gold fills, text i
 
 | Token | Hex | When used |
 |---|---|---|
-| `type-feature` | `#E6B422` (24k gold) | Cards tagged `feature`: left stripe + solid gold badge with black text and Lucide `Sparkles` icon |
-| `type-bug` | `#D0151F` (blood red) | Cards tagged `bug`: left stripe + solid blood-red badge with bone text and Lucide `Bug` icon |
+| `type-feature` | `#E6B422` (24k gold) | Cards tagged `feature`: solid gold badge with black text and Lucide `Sparkles` icon |
+| `type-bug` | `#D0151F` (blood red) | Cards tagged `bug`: solid blood-red badge with bone text and Lucide `Bug` icon |
 
 Color is never the only signal: the icon and the text label always come along.
 
@@ -56,12 +56,12 @@ Color is never the only signal: the icon and the text label always come along.
 
 | Token | Hex | When used |
 |---|---|---|
-| `due-safe` | `#94A3B8` (chill slate) | 2+ days out: calm slate badge, no card tint |
-| `due-warning` | `#F97316` (orange) | Due today or tomorrow: faint orange card tint + orange border + `Clock` badge (orange, not amber, so it never reads as the gold feature color) |
+| `due-safe` | `#94A3B8` (chill slate) | Due tomorrow or later: calm slate badge, no card tint |
+| `due-warning` | `#F97316` (orange) | Due today (under 24 h): faint orange card tint + orange border + `Clock` badge (orange, not amber, so it never reads as the gold feature color) |
 | `due-overdue` | `#EF4444` (alarm red) | Past due: red card tint + red border + red glow + Lucide `Flame` badge ("2 days overdue"); brighter than the blood-red bug color so the two never get confused |
 | `due-neutral` | `#52525B` (zinc) | Done (overrides date): zinc border, muted title, `Check` badge |
 
-The left feature/bug stripe is never overridden by a due tint. A small legend in the header explains the four colors.
+The card's 3px left stripe shows this urgency (its priority): slate, orange, red or zinc, and a task with no due date gets a plain border. Feature/bug is shown only by the type badge. A small legend in the header explains the four colors.
 
 Contrast check: bone on blacktop ≈ 17:1, gold on blacktop ≈ 9:1, smoke on velvet ≈ 5:1. All pass WCAG AA for their sizes.
 
@@ -89,7 +89,7 @@ Blackletter is only for the wordmark, column headers, the Anchor Board title and
 
 One short sentence per element. The modal and the anchor board should both feel like they came from this doc, whichever AI teammate generated them.
 
-- **Cards:** Flat velvet (`surface-card`) with a 1px `#26262C` border and a 3px left stripe in the task-type color; on hover the border turns ice (the stripe stays). No shadows.
+- **Cards:** Flat velvet (`surface-card`) with a 1px `#26262C` border and a 3px left stripe in the urgency (due-state) color; on hover the border turns ice (the stripe stays). No shadows.
 - **Buttons:** Primary buttons are solid gold with black text, rounded-md and generous padding; secondary buttons are ghost buttons with an ice outline. No gradients.
 - **Modal:** Centered, max-w-md, velvet panel with a thin gold top border and a blackletter title, over a black backdrop at 70% opacity.
 - **Empty states:** Dashed `#26262C` border, muted text, a faded Lucide `Disc3` (record) icon; confident, never sad.
@@ -99,27 +99,34 @@ One short sentence per element. The modal and the anchor board should both feel 
 
 ## 5. Voice / microcopy
 
-Short, confident, a little bit of slang. The flavor is in the tone, but the meaning is always clear at 11pm. The column labels stay exactly as the PRD §7 requires.
+Street-crew voice: crew talk and swagger, never exaggerated phonetic spelling. **`src/copy.js` is the source of truth**: every UI string lives in its `COPY` object, and this table is just the highlights. Column labels stay as PRD §7 requires; emoji are decorative (`aria-hidden`) and always sit next to readable text.
 
 | Where | Text |
 |---|---|
-| "+" button label | "+ Drop a task" |
-| Empty column placeholder | "Quiet on the block. Drop something in." |
-| "Copy Context" button label (M10) | "Copy Context" (Lucide `Copy` icon) |
-| Toast after "Copy Context" | "Copied. Pass it to the AI." |
-| Confirm-delete message | "Scrap this task for good? No takebacks." |
-| Handoff toast (M7 `task-owner`) | "Passed to {name}. They got it from here." |
+| App name / tagline | The Block / "Every task got a corner." |
+| "+" button | "+ New Hustle" |
+| Modal titles | "Start a new hustle" (create) / "Switch it up" (edit) |
+| Save / Cancel | "Lock it in" / "Nah, never mind" |
+| Delete + confirm | "Scrap it" / "You sure? This one's gone for good." |
+| Empty columns | To Do: "Nothing on deck. Suspicious." · In Progress: "Nobody grindin'. Who's slacking?" · Review: "Nothing to check. Y'all clean." · Done: "Ain't shipped nothin' yet. *Yet.*" |
+| Tags | Feature: "New Heat" · Bug: "Beef" (tooltip "We got beef with this one.") |
+| Due states | "Chillin'" (tomorrow or later) · "Clock's tickin'" (due today) · "You late, fam" (past due) · "Handled" (done) |
+| Owner | Label "Who's got it" · dropdown "Pass it to…" · toast "Passed to {initials}. It's on them now." · strip "Who's Driving" |
+| Context | Label "The Backstory" · tool "Who you rollin' with?" · hint "last touched 2h ago" |
+| Copy Context | Button stays "Copy Context" (spec) · hover "Put your AI on game" · toast "Copied. Go put your AI on game. 📋" |
+| Deliverables | "The Receipts" · "No receipts yet" / "Receipts in ✅" · placeholder "Drop the link…" |
+| System | Moved to Done: "Another one. 🏆" · save error: "Somethin' broke. Not our fault. Probably." |
 
 ## 6. Logo / wordmark
 
-- **Product name:** SwagTrack (matches PRD §11). Tagline: "The most swag tracker from the hood."
-- **Wordmark style:** "SwagTrack" in UnifrakturMaguntia, 32 px, chain gold, with a small gold Lucide `Crown` icon in front of it; the tagline sits next to it in 12 px Inter, `text-muted`.
+- **Product name:** The Block (matches PRD §11). Tagline: "Every task got a corner."
+- **Wordmark style:** "The Block" in UnifrakturMaguntia, 32 px, chain gold, with a small gold Lucide `Crown` icon in front of it; the tagline sits next to it in 12 px Inter, `text-muted`.
 
 ## 7. Out of scope (this hackathon)
 
 To keep design tight, the following are explicitly not part of `design-done`:
 
-- A dark mode toggle. Pick one mode and ship it: **SwagTrack is dark only.**
+- A dark mode toggle. Pick one mode and ship it: **The Block is dark only.**
 - Multiple themes. One brand, applied consistently.
 - Animations beyond a 200 ms fade on toast notifications (no gold shimmer, no bouncing chains).
 - A custom icon set. Use [Lucide icons](https://lucide.dev) via Tailwind classes if you need any.
@@ -127,4 +134,4 @@ To keep design tight, the following are explicitly not part of `design-done`:
 
 ---
 
-*DESIGN.md version: hackathon-starter v1 · SwagTrack edition*
+*DESIGN.md version: hackathon-starter v1 · The Block edition*

@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // SwagTrack design tokens: see DESIGN.md §2
+        // The Block design tokens: see DESIGN.md §2
         brand: {
           primary: '#D4AF37', // chain gold
           accent: '#7DD3FC',  // ice

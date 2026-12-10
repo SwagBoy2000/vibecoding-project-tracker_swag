@@ -1,12 +1,13 @@
 import { CalendarClock, Check, Clock, Flame } from 'lucide-react';
+import { COPY } from './copy.js';
 
 /**
  * M8 due-tint: no new field, everything is derived from `dueDate` + `status`.
  *
  *   done                  -> neutral (wins over everything, even if overdue)
  *   past due              -> overdue  (alarm)
- *   due today / tomorrow  -> warning  (less than ~24 h of working time left)
- *   2+ days out           -> safe     (calm)
+ *   due today             -> warning  (less than 24 h left)
+ *   tomorrow or later     -> safe     (calm)
  *   no due date           -> none     (no tint)
  */
 
@@ -23,56 +24,62 @@ export function dueState(task, today) {
   if (!task.dueDate) return 'none';
   const days = daysUntil(task.dueDate, today);
   if (days < 0) return 'overdue';
-  if (days <= 1) return 'warning';
+  if (days === 0) return 'warning';
   return 'safe';
 }
 
 /**
- * Card + badge classes per state. `card` only touches the top/right/bottom
- * borders so the left feature/bug stripe (M6) always stays visible.
+ * Card + badge classes per state. `stripe` is the card's 3px left border:
+ * it shows urgency (priority), so the most pressing cards stand out first.
  */
 export const DUE_STYLES = {
   safe: {
-    label: '2+ days out',
+    label: COPY.due.states.safe,
     icon: CalendarClock,
+    stripe: 'border-l-due-safe',
     card: '',
     badge: 'border-due-safe/40 text-due-safe',
     dot: 'bg-due-safe',
   },
   warning: {
-    label: 'Due today / tomorrow',
+    label: COPY.due.states.warning,
     icon: Clock,
+    stripe: 'border-l-due-warning',
     card: 'bg-[linear-gradient(rgba(249,115,22,0.07),rgba(249,115,22,0.07))] border-y-due-warning/60 border-r-due-warning/60',
     badge: 'border-due-warning bg-due-warning/10 text-due-warning',
     dot: 'bg-due-warning',
   },
   overdue: {
-    label: 'Past due',
+    label: COPY.due.states.overdue,
     icon: Flame,
+    stripe: 'border-l-due-overdue',
     card: 'bg-[linear-gradient(rgba(239,68,68,0.12),rgba(239,68,68,0.12))] border-y-due-overdue border-r-due-overdue shadow-[0_0_14px_rgba(239,68,68,0.45)]',
     badge: 'border-due-overdue bg-due-overdue/15 text-due-overdue font-semibold',
     dot: 'bg-due-overdue',
   },
   neutral: {
-    label: 'Done',
+    label: COPY.due.states.neutral,
     icon: Check,
+    stripe: 'border-l-due-neutral',
     card: 'border-y-due-neutral border-r-due-neutral',
     badge: 'border-due-neutral text-text-muted',
     dot: 'bg-due-neutral',
   },
-  none: { label: '', icon: null, card: '', badge: '', dot: '' },
+  none: { label: '', icon: null, stripe: 'border-l-surface-border', card: '', badge: '', dot: '' },
 };
 
+// e.g. "Chillin' · in 5 days", "Chillin' · tomorrow", "Clock's tickin' · today", "You late, fam · 2 days", "Handled"
 function badgeText(state, task, today) {
-  if (state === 'neutral') return 'Done';
+  const label = DUE_STYLES[state].label;
+  if (state === 'neutral') return label;
   const days = daysUntil(task.dueDate, today);
-  if (state === 'overdue') return days === -1 ? '1 day overdue' : `${-days} days overdue`;
-  if (days === 0) return 'Due today';
-  if (days === 1) return 'Due tomorrow';
-  return `Due in ${days} days`;
+  if (state === 'overdue') return `${label} · ${COPY.due.daysLate(-days)}`;
+  if (days === 0) return `${label} · ${COPY.due.today}`;
+  if (days === 1) return `${label} · ${COPY.due.tomorrow}`;
+  return `${label} · ${COPY.due.inDays(days)}`;
 }
 
-/** Small mono badge with icon, e.g. "Due tomorrow" / "3 days overdue". */
+/** Small mono badge with icon, e.g. "Clock's tickin' · today" / "You late, fam · 3 days". */
 export function DueBadge({ task, today }) {
   const state = dueState(task, today);
   if (state === 'none') return null;
@@ -80,7 +87,7 @@ export function DueBadge({ task, today }) {
   const Icon = style.icon;
   return (
     <span
-      title={task.dueDate ? `Due ${task.dueDate}` : undefined}
+      title={task.dueDate ? COPY.due.dueOn(task.dueDate) : undefined}
       className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[11px] ${style.badge}`}
     >
       <Icon className="h-3 w-3" aria-hidden="true" />
@@ -92,7 +99,7 @@ export function DueBadge({ task, today }) {
 /** Header legend so the four colors explain themselves. */
 export function DueLegend() {
   return (
-    <div aria-label="Due-date legend" className="flex items-center gap-3 font-mono text-[11px] text-text-muted">
+    <div aria-label={COPY.due.legend} className="flex items-center gap-3 font-mono text-[11px] text-text-muted">
       {['safe', 'warning', 'overdue', 'neutral'].map((state) => (
         <span key={state} className="flex items-center gap-1">
           <span className={`h-2 w-2 rounded-full ${DUE_STYLES[state].dot}`} aria-hidden="true" />

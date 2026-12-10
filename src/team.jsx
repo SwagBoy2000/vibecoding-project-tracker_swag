@@ -4,10 +4,12 @@
  * glance whether a task sits with you or with an AI.
  * Names must match the TEAM constant in App.jsx (PRD §8).
  */
+import { COPY } from './copy.js';
+
 const MEMBER_STYLES = {
-  Massimo: { initials: 'M', className: 'bg-brand-primary text-surface-page', role: 'You' },
-  'Claude Code': { initials: 'CC', className: 'bg-brand-accent text-surface-page', role: 'AI · in the editor' },
-  Claude: { initials: 'C', className: 'bg-[#E5E4E2] text-surface-page', role: 'AI · in the chat' },
+  Massimo: { initials: 'M', className: 'bg-brand-primary text-surface-page', role: COPY.owner.roles.human },
+  'Claude Code': { initials: 'CC', className: 'bg-brand-accent text-surface-page', role: COPY.owner.roles.aiEditor },
+  Claude: { initials: 'C', className: 'bg-[#E5E4E2] text-surface-page', role: COPY.owner.roles.aiChat },
 };
 
 const FALLBACK = 'bg-surface-border text-text-primary';
